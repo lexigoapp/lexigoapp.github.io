@@ -80,6 +80,11 @@
   .tienda .papel { width: 1.06rem; height: 1.06rem; border-radius: .1rem; padding: .02rem; box-shadow: none; margin: auto; }
   .tienda small { display: block; font-size: .19rem; line-height: 1.5; white-space: nowrap; color: rgba(255, 255, 255, .9); }
   #tApple { right: 1.5rem; } #tPlay { right: .22rem; }
+  /* Que se vea que está en directo: espera a alguien, o todavía cabe alguien más. */
+  #vivo { position: absolute; left: .85rem; top: 8.37rem; width: 5.7rem; text-align: center; font-size: .29rem; line-height: .42rem; font-weight: 600; white-space: nowrap; overflow: hidden; color: rgba(255, 255, 255, .92); }
+  #vivo i { display: inline-block; width: .52em; height: .52em; margin: 0 .5em .08em 0; border-radius: 50%; background: #7cf2b0; animation: respira 1.6s ease-in-out infinite; }
+  @keyframes respira { 50% { opacity: .25; transform: scale(.7); } }
+  .sinRed #vivo { visibility: hidden; }
 
   /* ---------- La sala, antes de empezar ---------- */
   #salaTit { position: absolute; left: 7.35rem; top: .9rem; width: 7.4rem; }
@@ -95,6 +100,8 @@
   .silla.vacia { background: rgba(3, 40, 46, .28); color: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 .035rem rgba(255, 255, 255, .34); }
   .silla.vacia .cara { background: none; box-shadow: inset 0 0 0 .055em rgba(255, 255, 255, .5); }
   .silla.vacia b.n { top: .46rem; font-size: .34rem; }
+  /* Conectado, pero con la app cerrada o el móvil bloqueado. */
+  .silla.lejos .cara, .silla.lejos b, .silla.lejos span, .m.lejos { opacity: .45; }
   .ocho .silla { width: 1.85rem; height: 1.66rem; margin: 0 .16rem .18rem 0; text-align: center; }
   .ocho .silla:nth-child(2n) { margin-right: .16rem; } .ocho .silla:nth-child(4n) { margin-right: 0; }
   .ocho .silla .cara { position: static; margin-top: .2rem; font-size: .76rem; }
@@ -131,6 +138,15 @@
   #datos { position: absolute; right: 0; top: .06rem; }
   .dato .f { font-size: 1.05em; margin: .5em .3em 0 0; }
   .dato b { font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 600; }
+  /* Quien está conectado y no juega: donde el nombre del juego. */
+  #cab.mira .logo { visibility: hidden; }
+  #mira { position: absolute; left: 0; top: .1rem; white-space: nowrap; font-size: 0; }
+  #mira .ojo { display: inline-block; width: .42rem; height: .42rem; margin: .06rem .12rem 0 .04rem; vertical-align: top; opacity: .85; }
+  .ojo svg { display: block; width: 100%; height: 100%; }
+  .m { display: inline-block; height: .54rem; margin-right: .1rem; padding: 0 .18rem 0 .06rem; border-radius: .27rem; background: rgba(3, 40, 46, .45); font-size: .26rem; line-height: .54rem; vertical-align: top; animation: llega .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  .m .cara { font-size: .42rem; margin: .06rem .1rem 0 0; vertical-align: top; }
+  .m > b { display: inline-block; max-width: 1.6rem; vertical-align: top; overflow: hidden; text-overflow: ellipsis; }
+  .m.mas { padding: 0 .16rem; }
 
   #gente { position: absolute; left: 0; right: 0; top: .98rem; }
   .j { position: relative; height: 1.12rem; margin-bottom: .15rem; border-radius: .32rem; background: rgba(3, 40, 46, .42); transition: background-color .3s; }
@@ -169,6 +185,9 @@
   #aro b { position: absolute; left: 0; right: 0; top: 0; font-size: 1.12rem; line-height: 2.68rem; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
   #ronda h2 { position: absolute; left: 3.05rem; right: 0; top: .32rem; font-size: .56rem; line-height: 1.25; white-space: nowrap; overflow: hidden; }
   #ronda p { position: absolute; left: 3.05rem; right: 0; top: 1.1rem; font-size: .29rem; line-height: 1.35; color: rgba(255, 255, 255, .9); }
+  /* A partir de la segunda, en vez de explicarlo, el código: quien llega tarde entra en la siguiente. */
+  #rQr { display: none; position: absolute; left: 3.05rem; top: .94rem; width: 1.76rem; height: 1.76rem; padding: .1rem; border-radius: .16rem; box-shadow: none; }
+  #ronda.entra #rQr { display: block; } #ronda.entra h2 { top: .1rem; } #ronda.entra p { display: flex; align-items: center; left: 5rem; top: .94rem; height: 1.76rem; font-size: .28rem; }
   #atril { position: absolute; left: 0; right: 0; top: 4.05rem; height: 1.06rem; font-size: .84rem; text-align: center; white-space: nowrap; }
   #atril .estante { position: absolute; left: 0; right: 0; bottom: 0; height: .4rem; border-radius: .2rem; }
   #atril .f { margin: 0 .045em; }
@@ -241,6 +260,18 @@
   @keyframes llueve { to { transform: translateY(18rem) rotate(900deg); } }
 
   /* ---------- Por encima de todo ---------- */
+  /* Quién entra y quién sale, en cualquier pantalla. Donde no queda sitio, lo de debajo se aparta mientras dura. */
+  #avisos { position: absolute; z-index: 12; left: 7.35rem; top: .08rem; width: 7.4rem; height: .76rem; font-size: 0; white-space: nowrap; pointer-events: none; }
+  #avisos.juego { left: 9.05rem; top: .33rem; width: 6.6rem; }
+  #avisos.fin { left: .85rem; top: auto; bottom: .59rem; width: 14.3rem; text-align: center; }
+  #cab, #finPie { transition: opacity .25s; }
+  .conAviso #cab, .conAviso #finPie { opacity: 0; }
+  .aviso { display: inline-block; max-width: 100%; height: .68rem; padding: 0 .32rem 0 .09rem; border-radius: .34rem; background: #2e9a5e; font-size: .34rem; line-height: .68rem; overflow: hidden; vertical-align: top;
+    box-shadow: 0 .08rem .3rem rgba(3, 30, 36, .5); animation: asoma .45s cubic-bezier(.3, 1.5, .5, 1) backwards; transition: opacity .4s; }
+  .aviso.sale { background: #5b6f76; } .aviso.adios { opacity: 0; }
+  .aviso .cara { font-size: .5rem; margin: .09rem .16rem 0 0; vertical-align: top; }
+  .sala .aviso { height: .76rem; border-radius: .38rem; font-size: .4rem; line-height: .76rem; } .sala .aviso .cara { font-size: .56rem; margin-top: .1rem; }
+  @keyframes asoma { from { transform: translateY(-.7rem); opacity: 0; } }
   #red { position: absolute; z-index: 15; left: 50%; bottom: .14rem; height: .6rem; padding: 0 .4rem; border-radius: .3rem; transform: translateX(-50%); background: #7c1f1b; font-size: .27rem; line-height: .6rem; white-space: nowrap;
     box-shadow: 0 .08rem .3rem rgba(3, 30, 36, .5); }
   button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; outline: none; }
@@ -259,6 +290,9 @@
 
   /* ---------- De pie (una tableta apoyada, un monitor girado) ---------- */
   .depie #qrGrande { left: 1.65rem; top: .8rem; } .depie #codigo { left: 1.65rem; top: 6.85rem; }
+  .depie #vivo { left: 1.65rem; top: 8.1rem; }
+  .depie #avisos { left: .6rem; top: auto; bottom: .06rem; width: 7.8rem; text-align: center; }
+  .depie #avisos.juego { left: .3rem; top: 9.03rem; bottom: auto; width: 8.4rem; text-align: left; } .depie #avisos.fin { left: .4rem; bottom: .59rem; width: 8.2rem; }
   .depie #dicho { left: .7rem; top: 8.7rem; width: 7.6rem; } .depie #baja { left: .6rem; bottom: .8rem; }
   .depie #oir { left: 4.5rem; top: .13rem; margin-right: -4.5rem; } .depie #salaTit { left: .6rem; top: 8.55rem; width: 7.8rem; } .depie .doce .silla { height: 1.1rem; margin-bottom: .09rem; } .depie .doce .silla .cara { margin-top: .1rem; font-size: .54rem; } .depie .doce .silla b.n, .depie .doce .silla.vacia b.n { top: .69rem; font-size: .25rem; } .depie #sillas { left: .6rem; top: 10.4rem; } .depie #salida { left: .55rem; bottom: .8rem; }
   .depie #lado { left: .3rem; top: 9rem; width: 8.4rem; height: 6.7rem; }
@@ -286,6 +320,7 @@
   <section id="espera">
     <div id="qrGrande" class="papel"><canvas id="qr" width="1" height="1" role="img"></canvas></div>
     <div id="codigo" class="estante"></div>
+    <p id="vivo"><i></i><span id="vTxt"></span></p>
     <div id="dicho">
       <div class="logo" role="img" aria-label="LexiGO"></div>
       <h1 id="dTit"></h1>
@@ -309,10 +344,10 @@
   <section id="juego" class="no">
     <div id="tablero"><div id="casillas"></div></div>
     <div id="lado">
-      <div id="cab"><div class="logo" role="img" aria-label="LexiGO"></div><div id="datos"></div></div>
+      <div id="cab"><div class="logo" role="img" aria-label="LexiGO"></div><div id="mira"></div><div id="datos"></div></div>
       <div id="gente"></div>
       <div id="ultima"></div>
-      <div id="ronda" class="no"><div id="aro"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="rgba(3,40,46,.45)" stroke="rgba(255,255,255,.16)" stroke-width="9"/><circle id="arco" cx="50" cy="50" r="43" fill="none" stroke="#ffc93c" stroke-width="9" stroke-linecap="round" stroke-dasharray="270.2" transform="rotate(-90 50 50)"/></svg><b id="seg"></b></div><h2 id="rTit"></h2><p id="rSub"></p></div>
+      <div id="ronda" class="no"><div id="aro"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="rgba(3,40,46,.45)" stroke="rgba(255,255,255,.16)" stroke-width="9"/><circle id="arco" cx="50" cy="50" r="43" fill="none" stroke="#ffc93c" stroke-width="9" stroke-linecap="round" stroke-dasharray="270.2" transform="rotate(-90 50 50)"/></svg><b id="seg"></b></div><h2 id="rTit"></h2><p id="rSub"></p><div id="rQr" class="papel"><canvas id="qrMini" width="1" height="1" role="img"></canvas></div></div>
       <div id="atril" class="no"></div>
       <div id="han" class="no"></div>
       <div id="jugadas" class="no"></div>
@@ -328,6 +363,7 @@
   </section>
 
   <div id="bingo" class="no"><div class="fila"></div><p class="lexi"></p></div>
+  <div id="avisos" aria-live="polite"></div>
   <div id="arriba" class="no">
     <div id="oir" class="no"><svg viewBox="0 0 24 24"><path fill="#ffd978" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg><span id="oirT"></span></div>
     <button id="tuerca"><svg viewBox="0 0 24 24"><path fill="#fff" fill-rule="evenodd" d="M10 2h4l.6 2.7 1.9 1.1 2.6-.9 2 3.5-2 1.8v2.2l2 1.8-2 3.5-2.6-.9-1.9 1.1L14 22h-4l-.6-2.7-1.9-1.1-2.6.9-2-3.5 2-1.8v-2.2l-2-1.8 2-3.5 2.6.9 1.9-1.1zM12 8.6a3.4 3.4 0 100 6.8 3.4 3.4 0 000-6.8z"/></svg></button>
@@ -348,7 +384,7 @@
   var TEXTOS = {
     es: { esc: 'Escanea y a jugar', sub: 'El tablero, en la tele. Tus fichas, en tu móvil. Apunta con la cámara y se abre LexiGO.',
       cod: 'O abre la app, toca «Jugar en la tele» y escribe las cuatro letras.', aqui: 'Esta página es para la tele o un ordenador. Ábrela allí y escanea el código con este móvil.',
-      baja: ['Descarga LexiGO', 'en App Store y Google Play'], sala: 'Sala de %s', libre: 'Sitio libre', elige: 'Elige el juego', dentro: 'Ya está dentro',
+      baja: ['Descarga LexiGO', 'en App Store y Google Play'], sala: 'Sala de %s', libre: 'Sitio libre', elige: 'Elige el juego', dentro: 'Ya está dentro', lejos: 'Ausente', espero: 'Esperando jugadores…', falta: '¿Falta alguien? Que escanee el código', ven: '¿Falta alguien? Escanea y entra', van: ['1 conectado', '%s conectados'], entra: 'ha entrado', sale: 'ha salido',
       aelegir: '%s elige a qué jugar en su móvil', empieza: '¡Empezamos!', juega: 'Le toca', bolsa: 'en la bolsa', ha: 'ha puesto', pasa: 'Pasa el turno', cambia: 'Cambia fichas',
       fue: 'Se ha ido', saca: 'Empieza %s', ronda: 'Ronda %s de %s', con: 'Las mismas letras para todos. ¡La palabra de más puntos se queda en el tablero!',
       tiempo: ['¡Tiempo!', 'Contando los puntos…'], total: '%s en total', nadie: 'Esta vez nadie ha puesto palabra', sin: 'Sin palabra', tope: 'La de más puntos era', clavada: '¡Clavada! No había ninguna de más puntos.',
@@ -356,7 +392,7 @@
       ajustes: 'Ajustes', oir: 'Pulsa OK o haz clic para oír el juego', son: ['Quitar el sonido', 'Poner el sonido'], entera: 'Pantalla completa', otro: 'Cambiar de código', seguro: '¿Seguro? Se desconectarán todos', cerrar: 'Cerrar', premios: ['DL', 'TL', 'DP', 'TP'] },
     en: { esc: 'Scan and play', sub: 'The board on the TV. Your tiles on your phone. Point your camera at the code and LexiGO opens.',
       cod: 'Or open the app, tap “Play on your TV” and type the four letters.', aqui: 'This page is for your TV or computer. Open it there and scan the code with this phone.',
-      baja: ['Get LexiGO', 'on the App Store and Google Play'], sala: '%s’s room', libre: 'Free seat', elige: 'Picks the game', dentro: 'Joined',
+      baja: ['Get LexiGO', 'on the App Store and Google Play'], sala: '%s’s room', libre: 'Free seat', elige: 'Picks the game', dentro: 'Joined', lejos: 'Away', espero: 'Waiting for players…', falta: 'Anyone missing? They can scan the code', ven: 'Anyone missing? Scan to join', van: ['1 connected', '%s connected'], entra: 'joined', sale: 'left',
       aelegir: '%s is choosing a game on their phone', empieza: 'Here we go!', juega: 'Their turn', bolsa: 'in the bag', ha: 'played', pasa: 'Passes', cambia: 'Swaps tiles',
       fue: 'Has left', saca: '%s starts', ronda: 'Round %s of %s', con: 'Same letters for everyone. The highest-scoring word stays on the board!',
       tiempo: ['Time’s up!', 'Adding up the points…'], total: '%s in total', nadie: 'Nobody played a word this time', sin: 'No word', tope: 'The highest-scoring word was', clavada: 'Nailed it! Nothing scored higher.',
@@ -364,7 +400,7 @@
       ajustes: 'Settings', oir: 'Press OK or click to hear the game', son: ['Turn the sound off', 'Turn the sound on'], entera: 'Full screen', otro: 'Change the code', seguro: 'Sure? Everyone will be disconnected', cerrar: 'Close', premios: ['DL', 'TL', 'DW', 'TW'] },
     fr: { esc: 'Scanne et joue\u00a0!', sub: 'Le plateau sur la télé. Tes jetons sur ton téléphone. Vise le code avec l’appareil photo et LexiGO s’ouvre.',
       cod: 'Ou ouvre l’appli, touche «\u00a0Jouer sur la télé\u00a0» et écris les quatre lettres.', aqui: 'Cette page est pour la télé ou un ordinateur. Ouvre-la là-bas et scanne le code avec ce téléphone.',
-      baja: ['Télécharge LexiGO', 'dans l’App Store et sur Google Play'], sala: 'Salon de %s', libre: 'Place libre', elige: 'Choisit le jeu', dentro: 'Déjà là',
+      baja: ['Télécharge LexiGO', 'dans l’App Store et sur Google Play'], sala: 'Salon de %s', libre: 'Place libre', elige: 'Choisit le jeu', dentro: 'Déjà là', lejos: 'Pas là', espero: 'On attend les joueurs…', falta: 'Il manque quelqu’un\u00a0? Il suffit de scanner le code', ven: 'Il manque quelqu’un\u00a0? Scanne et entre', van: ['1 connecté', '%s connectés'], entra: 'rejoint la partie', sale: 'quitte la partie',
       aelegir: '%s choisit à quoi jouer sur son téléphone', empieza: 'C’est parti\u00a0!', juega: 'À son tour', bolsa: 'dans le sac', ha: 'a posé', pasa: 'Passe son tour', cambia: 'Échange des jetons',
       fue: 'A quitté la partie', saca: '%s commence', ronda: 'Manche %s sur %s', con: 'Les mêmes lettres pour tous. Le mot qui rapporte le plus reste sur le plateau\u00a0!',
       tiempo: ['Temps écoulé\u00a0!', 'On compte les points…'], total: '%s au total', nadie: 'Personne n’a posé de mot cette fois', sin: 'Pas de mot', tope: 'Le mot le plus payant était', clavada: 'Parfait\u00a0! Rien ne rapportait plus.',
@@ -372,7 +408,7 @@
       ajustes: 'Réglages', oir: 'Appuie sur OK ou clique pour avoir le son', son: ['Couper le son', 'Mettre le son'], entera: 'Plein écran', otro: 'Changer de code', seguro: 'Vraiment\u00a0? Tout le monde sera déconnecté', cerrar: 'Fermer', premios: ['LD', 'LT', 'MD', 'MT'] },
     de: { esc: 'Scannen und los!', sub: 'Das Brett am Fernseher. Deine Steine auf dem Handy. Richte die Kamera auf den Code, und LexiGO öffnet sich.',
       cod: 'Oder öffne die App, tippe auf „Am Fernseher spielen“ und gib die vier Buchstaben ein.', aqui: 'Diese Seite ist für den Fernseher oder einen Computer. Öffne sie dort und scanne den Code mit diesem Handy.',
-      baja: ['Hol dir LexiGO', 'im App Store und bei Google Play'], sala: 'Raum von %s', libre: 'Freier Platz', elige: 'Sucht das Spiel aus', dentro: 'Ist dabei',
+      baja: ['Hol dir LexiGO', 'im App Store und bei Google Play'], sala: 'Raum von %s', libre: 'Freier Platz', elige: 'Sucht das Spiel aus', dentro: 'Ist dabei', lejos: 'Kurz weg', espero: 'Warten auf Mitspieler…', falta: 'Fehlt noch jemand? Einfach den Code scannen', ven: 'Fehlt jemand? Scannen und mitspielen', van: ['1 verbunden', '%s verbunden'], entra: 'ist dabei', sale: 'ist gegangen',
       aelegir: '%s sucht am Handy aus, was gespielt wird', empieza: 'Los geht’s!', juega: 'Ist am Zug', bolsa: 'im Beutel', ha: 'legt', pasa: 'Setzt aus', cambia: 'Tauscht Steine',
       fue: 'Ist gegangen', saca: '%s fängt an', ronda: 'Runde %s von %s', con: 'Gleiche Buchstaben für alle. Das Wort mit den meisten Punkten bleibt auf dem Brett!',
       tiempo: ['Zeit abgelaufen!', 'Die Punkte werden gezählt…'], total: '%s insgesamt', nadie: 'Diesmal hat niemand ein Wort gelegt', sin: 'Kein Wort', tope: 'Die meisten Punkte brachte', clavada: 'Perfekt! Mehr war nicht drin.',
@@ -380,7 +416,7 @@
       ajustes: 'Einstellungen', oir: 'Für den Ton OK drücken oder klicken', son: ['Ton ausschalten', 'Ton einschalten'], entera: 'Vollbild', otro: 'Code ändern', seguro: 'Wirklich? Alle werden getrennt', cerrar: 'Schließen', premios: ['DB', '3B', 'DW', '3W'] },
     it: { esc: 'Inquadra e gioca', sub: 'Il tabellone sulla TV. Le tue tessere sul telefono. Inquadra il codice con la fotocamera e si apre LexiGO.',
       cod: 'Oppure apri l’app, tocca «Gioca sulla TV» e scrivi le quattro lettere.', aqui: 'Questa pagina è per la TV o per un computer. Aprila lì e inquadra il codice con questo telefono.',
-      baja: ['Scarica LexiGO', 'da App Store e Google Play'], sala: 'Stanza di %s', libre: 'Posto libero', elige: 'Sceglie il gioco', dentro: 'Già dentro',
+      baja: ['Scarica LexiGO', 'da App Store e Google Play'], sala: 'Stanza di %s', libre: 'Posto libero', elige: 'Sceglie il gioco', dentro: 'Già dentro', lejos: 'Assente', espero: 'In attesa dei giocatori…', falta: 'Manca qualcuno? Basta inquadrare il codice', ven: 'Manca qualcuno? Inquadra ed entra', van: ['1 collegato', '%s collegati'], entra: 'entra in partita', sale: 'lascia la partita',
       aelegir: '%s sceglie a cosa giocare sul telefono', empieza: 'Si comincia!', juega: 'È il suo turno', bolsa: 'nel sacchetto', ha: 'ha messo', pasa: 'Passa il turno', cambia: 'Cambia tessere',
       fue: 'Ha lasciato la partita', saca: 'Comincia %s', ronda: 'Round %s di %s', con: 'Le stesse lettere per tutti. La parola che vale di più resta sul tabellone!',
       tiempo: ['Tempo scaduto!', 'Contiamo i punti…'], total: '%s in totale', nadie: 'Stavolta nessuno ha messo una parola', sin: 'Nessuna parola', tope: 'La parola che valeva di più era', clavada: 'Perfetto! Non c’era niente che desse di più.',
@@ -388,7 +424,7 @@
       ajustes: 'Impostazioni', oir: 'Premi OK o fai clic per sentire il gioco', son: ['Togli l’audio', 'Attiva l’audio'], entera: 'Schermo intero', otro: 'Cambia codice', seguro: 'Davvero? Si scollegheranno tutti', cerrar: 'Chiudi', premios: ['LD', 'LT', 'PD', 'PT'] },
     pt: { esc: 'Lê o código e joga', sub: 'O tabuleiro na TV. As tuas peças no telemóvel. Aponta a câmara ao código e o LexiGO abre.',
       cod: 'Ou abre a app, toca em «Jogar na TV» e escreve as quatro letras.', aqui: 'Esta página é para a TV ou para um computador. Abre-a lá e lê o código com este telemóvel.',
-      baja: ['Descarrega o LexiGO', 'na App Store e no Google Play'], sala: 'Sala de %s', libre: 'Lugar livre', elige: 'Escolhe o jogo', dentro: 'Já cá está',
+      baja: ['Descarrega o LexiGO', 'na App Store e no Google Play'], sala: 'Sala de %s', libre: 'Lugar livre', elige: 'Escolhe o jogo', dentro: 'Já cá está', lejos: 'Ausente', espero: 'À espera de jogadores…', falta: 'Falta alguém? Basta ler o código', ven: 'Falta alguém? Lê o código e entra', van: ['1 ligado', '%s ligados'], entra: 'entrou', sale: 'saiu',
       aelegir: '%s escolhe a que jogar no telemóvel', empieza: 'Vamos a isto!', juega: 'É a sua vez', bolsa: 'no saco', ha: 'pôs', pasa: 'Passa a vez', cambia: 'Troca peças',
       fue: 'Saiu do jogo', saca: 'Começa %s', ronda: 'Ronda %s de %s', con: 'As mesmas letras para todos. A palavra com mais pontos fica no tabuleiro!',
       tiempo: ['Acabou o tempo!', 'A contar os pontos…'], total: '%s no total', nadie: 'Desta vez ninguém pôs palavra', sin: 'Sem palavra', tope: 'A que dava mais pontos era', clavada: 'Perfeito! Não havia nada que desse mais.',
@@ -535,9 +571,13 @@
 
   function conectados(d) {
     var l = [], u;
-    for (u in d.con) l.push({ uid: u, n: d.con[u].n || '', c: d.con[u].c, t: d.con[u].t || 1e15 });
+    for (u in d.con) if (!d.con[u].z || ahora() - d.con[u].z < LEJOS_MS) l.push({ uid: u, n: d.con[u].n || '', c: d.con[u].c, t: d.con[u].t || 1e15, z: !!d.con[u].z });
     return l.sort(function (a, b) { return a.t - b.t || (a.uid < b.uid ? -1 : 1); });
   }
+  // `z`: desde cuándo tiene la app cerrada o el móvil bloqueado. Sigue conectado, que puede volver; al rato ya no se le cuenta.
+  var LEJOS_MS = 600000;
+  // Los que no están en la partida que se ve: miran, o entran en la siguiente ronda. Sin lista, es la de quien manda.
+  function deMas(d, gente) { var l = d.juegan.length ? d.juegan : [d.uid]; return gente.filter(function (g) { return l.indexOf(g.uid) < 0; }); }
   // Quiénes tienen ya su palabra en esta ronda, cada uno en su puesto.
   function han(d) { return d.juegan.map(function (u) { var j = (d.jug || {})[u]; return !!j && j.r === d.ronda; }); }
   function seFue(d, i) { return (d.fuera || []).indexOf(i) >= 0; }
@@ -554,11 +594,13 @@
     var c = vacia($('codigo')); codigo.split('').forEach(function (l) { ficha(c, l); });
   }
   function pintaEspera() {
-    solo('espera'); ver('dicho', true); ver('baja', true); elQr();
+    solo('espera'); ver('dicho', true); ver('baja', true); elQr(); vivo(codigo && T().espero);
     cabe($('dTit'), T().esc); $('dSub').textContent = esMovil ? T().aqui : T().sub; $('dCod').textContent = esMovil ? '' : T().cod;
     cabe($('bTit'), T().baja[0]); cabe($('bSub'), T().baja[1]);
     cada('canvas[data-tienda]', function (t) { lienzoQr(t, t.getAttribute('data-tienda'), 1.02, true); });
   }
+
+  function vivo(texto) { ver('vivo', !!texto); if (!texto) return; $('vivo').style.fontSize = ''; $('vTxt').textContent = texto; encoge($('vivo'), .6); }
 
   // Quién ha llegado. El primero manda: elige en su móvil a qué se juega.
   var vistos = {};
@@ -566,15 +608,16 @@
     solo('sala'); ver('dicho', false); ver('baja', false); elQr();
     var manda = gente.filter(function (g) { return g.uid === d.uid; })[0] || gente[0], plazas = gente.length <= 4 ? 4 : gente.length <= 8 ? 8 : 12, x = vacia($('sillas')), nuevos = 0, i;
     var tit = fmt(T().sala, manda.n); cabe($('sTit'), lang === 'fr' ? tit.replace(/ de (?=[aeiouàâäéèêëîïôöùûü])/i, ' d’') : tit);
-    var sub = vacia($('sSub')); bandera(sub, d.idioma); pon(sub, 'span', '', '  ' + (NOMBRES[d.idioma] || ''));
+    var sub = vacia($('sSub')); bandera(sub, d.idioma); pon(sub, 'span', '', '  ' + (NOMBRES[d.idioma] || '') + ' · ' + fmt(T().van[gente.length > 1 ? 1 : 0], gente.length));
+    vivo(d.fase === 'sala' && gente.length < 12 && T().falta);
     x.className = plazas === 12 ? 'ocho doce' : plazas === 8 ? 'ocho' : '';
     for (i = 0; i < plazas; i++) {
-      var g = gente[i], s = pon(x, 'div', 'silla' + (g ? '' : ' vacia'));
+      var g = gente[i], s = pon(x, 'div', 'silla' + (!g ? ' vacia' : g.z ? ' lejos' : ''));
       if (g && !vistos[g.uid]) { s.classList.add('llega'); s.style.animationDelay = .12 * nuevos++ + 's'; }
       cara(s, g);
       var n = pon(s, 'b', 'n', g ? g.n : T().libre);
       if (g === manda) corona(n);
-      if (g) pon(s, 'span', 'q', g === manda ? T().elige : T().dentro);
+      if (g) pon(s, 'span', 'q', g.z ? T().lejos : g === manda ? T().elige : T().dentro);
     }
     vistos = {}; gente.forEach(function (g) { vistos[g.uid] = 1; });
     cabe($('sSal'), d.fase === 'empieza' ? T().empieza : fmt(T().aelegir, manda.n));
@@ -638,6 +681,17 @@
     // El nombre del juego, en lo que dejen.
     document.querySelector('#cab .logo').style.fontSize = Math.min(.54, (6.4 - x.offsetWidth / rem) / 6.5) + 'rem';
   }
+  // Los que caben, con su nombre; los demás, contados.
+  function pintaMira(d, gente) {
+    var x = vacia($('mira')), l = deMas(d, gente), sitio = (depie ? 8.3 : 6.5) - $('datos').offsetWidth / rem, i, m;
+    $('cab').className = l.length ? 'mira' : ''; if (!l.length) return;
+    if (!d.ronda || d.juegan.length > 7) dibujo(x, 'ojo', '0 0 24 24', '<path fill="#fff" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/>');
+    for (i = 0; i < l.length; i++) {
+      m = pon(x, 'span', 'm' + (l[i].z ? ' lejos' : '')); cara(m, l[i]); pon(m, 'b', '', l[i].n);
+      if (x.offsetWidth / rem <= sitio - (i < l.length - 1 ? .68 : 0)) continue;
+      x.removeChild(m); pon(x, 'span', 'm mas', '+' + (l.length - i)); break;
+    }
+  }
   var LADO = { turnos: ['gente', 'ultima'], todos: ['ronda', 'atril', 'han'], revela: ['jugadas', 'tope'] };
   function pintaJuego(d, lado) {
     var k; solo('juego'); pintaTablero(d); pintaDatos(d);
@@ -667,7 +721,8 @@
 
   function pintaTodos(d) {
     pintaJuego(d, 'todos');
-    cabe($('rTit'), fmt(T().ronda, d.ronda, d.rondas)); $('rSub').textContent = T().con;
+    var entra = d.ronda > 1 && d.ronda < d.rondas && d.juegan.length < 8; $('ronda').className = entra ? 'entra' : ''; if (entra) lienzoQr($('qrMini'), MOVIL + codigo, 1.56);
+    cabe($('rTit'), fmt(T().ronda, d.ronda, d.rondas)); $('rSub').textContent = entra ? T().ven : T().con;
     var a = vacia($('atril')), fi, h = vacia($('han')), listos = han(d), tope = lider(d);
     pon(a, 'div', 'estante'); fi = pon(a, 'div', 'fila');
     d.atril.split('').forEach(function (l) { ficha(fi, l, d.valores[l], l === '?' ? 'libre' : ''); });
@@ -688,7 +743,7 @@
     if (poco && s !== tic) { tic = s; toca(s === '0' ? 'quita' : 'tic'); }
     if (s === dice) return;
     dice = s; $('seg').textContent = s; $('arco').setAttribute('stroke', poco ? '#ff6b5e' : '#ffc93c');
-    cabe($('rTit'), s === '0' ? T().tiempo[0] : fmt(T().ronda, hay.ronda, hay.rondas)); $('rSub').textContent = s === '0' ? T().tiempo[1] : T().con;
+    cabe($('rTit'), s === '0' ? T().tiempo[0] : fmt(T().ronda, hay.ronda, hay.rondas)); if (s === '0') { $('ronda').className = ''; $('rSub').textContent = T().tiempo[1]; }
   }
 
   function pintaRevela(d) {
@@ -783,16 +838,12 @@
   }
 
   // Qué suena con cada cambio. Lo que ya estaba al abrir la página, no.
-  function suena(fase, d, gente) {
-    var eran = previo.con || {}, solo;
+  function suena(fase, d) {
+    var solo;
     function cuantos(x) { return han(x).filter(Boolean).length; }
-    if (fase === 'sala') {
-      if (gente.some(function (g) { return !eran[g.uid]; })) toca('puntos');
-      else if (gente.length < conectados(previo).length) toca('quita');
-    }
-    else if (!previo.fase) return;
+    if (fase === 'sala' || !previo.fase) return;
     // Se reparte: partida nueva u otra ronda.
-    else if (previo.partida !== d.partida || fase === 'empieza' && previo.fase !== fase || fase === 'ronda' && previo.ronda !== d.ronda) toca('rival');
+    if (previo.partida !== d.partida || fase === 'empieza' && previo.fase !== fase || fase === 'ronda' && previo.ronda !== d.ronda) toca('rival');
     else if (fase === 'ronda') { if (cuantos(d) > cuantos(previo)) toca('ficha'); }
     else if (fase === 'fin') {
       // Contra la máquina, o de uno solo, lo celebra o no su móvil, que sabe a qué jugaba.
@@ -811,22 +862,59 @@
     toca('puntos', .3 + .12 * fichas);
   }
 
+  // ---------- Quién entra y quién sale ----------
+  // Al abrir la página solo se toma nota de quién hay. Si en el mismo cambio sale uno y entra otro es la misma persona, que ha entrado
+  // con su cuenta; y a quien llevaba un rato con la app cerrada se le quita sin decir nada.
+  var estaban = null, cola = [], aviso = null;
+  function repasa(gente) {
+    var son = {}, van = [], vienen = [], k;
+    gente.forEach(function (g) { son[g.uid] = g; if (estaban && !estaban[g.uid]) vienen.push(g); });
+    for (k in estaban) if (!son[k] && !estaban[k].z) van.push(estaban[k]);
+    estaban = son;
+    if (van.length === 1 && vienen.length === 1) return;
+    vienen.forEach(function (g) { avisa(g, true); }); van.forEach(function (g) { avisa(g, false); });
+  }
+  function avisa(g, entra) {
+    cola = cola.filter(function (q) { return q.g.uid !== g.uid; });
+    cola.push({ g: g, entra: entra }); echaAviso();
+  }
+  // De uno en uno, unos segundos; si hay más esperando, deja sitio enseguida.
+  function echaAviso() {
+    var q, e; if (aviso) return quitaAviso(1400);
+    q = cola.shift(); document.body.classList[q ? 'add' : 'remove']('conAviso'); if (!q) return;
+    e = pon($('avisos'), 'div', 'aviso' + (q.entra ? '' : ' sale')); cara(e, q.g); pon(e, 'b', '', q.g.n); pon(e, 'span', '', ' ' + T()[q.entra ? 'entra' : 'sale']); encoge(e, .6);
+    aviso = { e: e, t: Date.now(), r: 0 }; toca(q.entra ? 'puntos' : 'quita'); quitaAviso(cola.length ? 1400 : 4200);
+  }
+  function quitaAviso(ms) {
+    if (aviso.fin || document.body.classList.contains('quieto')) return;
+    clearTimeout(aviso.r);
+    aviso.r = setTimeout(function () {
+      aviso.fin = true; aviso.e.classList.add('adios');
+      setTimeout(function () { $('avisos').removeChild(aviso.e); aviso = null; echaAviso(); }, 400);
+    }, Math.max(0, aviso.t + ms - Date.now()));
+  }
+
   var PANTALLAS = { espera: pintaEspera, sala: pintaSala, empieza: pintaSala, juego: pintaTurnos, ronda: pintaTodos, revela: pintaRevela, fin: pintaFin };
   // Solo se vuelve a pintar si cambia algo de lo que se ve: el documento cambia también con cada móvil que entra o que sale.
-  var pintado = '', previo = {};
+  var pintado = '', previo = {}, miraban = '';
   function pinta() {
-    var gente = hay ? conectados(hay) : [], fase = gente.length && PANTALLAS[hay.fase] ? hay.fase : 'espera', v = [fase, codigo, lang, rem, depie], k, z = hay && hay.ultima;
+    var gente = hay ? conectados(hay) : [], fase = gente.length && PANTALLAS[hay.fase] ? hay.fase : 'espera', v = [fase, codigo, lang, rem, depie], k, enJuego = /^(juego|ronda|revela)$/.test(fase);
     if (fase !== 'espera') for (k in hay) if (!/^(en|con|jug|desde|saco|v)$/.test(k)) v.push(k, hay[k]);
     if (fase === 'sala' || fase === 'empieza') v.push(gente);
     if (fase === 'ronda') v.push(han(hay));
     v = JSON.stringify(v);
-    if (v === pintado) return;
-    pintado = v; dice = '';
+    if (v !== pintado) { pintado = v; miraban = ''; pintaTodo(fase, gente); }
+    if (!enJuego) return;
+    v = JSON.stringify(deMas(hay, gente));
+    if (v !== miraban) { miraban = v; pintaMira(hay, gente); }
+  }
+  function pintaTodo(fase, gente) {
+    var z = hay && hay.ultima; dice = ''; $('avisos').className = fase === 'fin' ? fase : /^(espera|sala|empieza)$/.test(fase) ? 'sala' : 'juego';
     if (fase !== 'fin') confeti(false);
     try { PANTALLAS[fase](hay, gente); } catch (e) { fase = 'espera'; pintaEspera(); if (window.console) console.error(e); }
     if (fase === 'juego' || fase === 'revela') { if (z && z.b && previo.partida === hay.partida && hay.n > previo.n) celebra(z, hay.gente[z.q].n); }
     else celebra();
-    if (fase !== 'espera') suena(fase, hay, gente);
+    if (fase !== 'espera') suena(fase, hay);
     previo = fase === 'espera' ? {} : hay;
   }
 
@@ -865,8 +953,8 @@
   // Un corte de un momento no se dice.
   var corte = 0;
   function conRed(si) {
-    if (si) { clearTimeout(corte); corte = 0; ver('red', false); }
-    else if (!corte) corte = setTimeout(function () { $('red').textContent = T().red; ver('red', true); }, 4000);
+    if (si) { clearTimeout(corte); corte = 0; ver('red', false); document.body.classList.remove('sinRed'); }
+    else if (!corte) corte = setTimeout(function () { $('red').textContent = T().red; ver('red', true); document.body.classList.add('sinRed'); }, 4000);
   }
 
   // La señal de vida: los móviles saben por ella que la tele sigue encendida. Al abrir, cada cuatro minutos y al cambiar algo.
@@ -891,7 +979,7 @@
     // Lo que lleva seis horas quieto es de otra fiesta (CADUCA_MS en la app).
     if (d && desfase !== null && ahora() - d.en > 6 * HORA) d = null;
     var cambia = (d && d.en) !== (hay && hay.en);
-    hay = d; pinta(); if (cambia) contesta();
+    hay = d; pinta(); repasa(hay ? conectados(hay) : []); if (cambia) contesta();
   }
 
   var db = null, deja = null, directo = false, sondeo = 0, espia = 0;
@@ -946,7 +1034,7 @@
       codigo = c; empieza();
     }, function () { setTimeout(estrena, 5000); });
   }
-  function empieza() { pinta(); late(); escucha(); }
+  function empieza() { estaban = null; cola = []; pinta(); late(); escucha(); }
 
   // ---------- El menú: con un clic, un toque o el botón OK del mando ----------
   var menu = false, seguro = false, raton = 0;
@@ -989,7 +1077,7 @@
   // Que no se apague mientras alguien piensa.
   function despierta() { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen')['catch'](function () {}); }
 
-  // ---------- Muestras: ?demo=espera|sala|sala8|sala12|empieza|saca|saca2|uno|dos|tres|turnos|todos|todos5|dos_todos|revela|revela3|revela4|nadie|fin|fin2|fin8|empate|bingo (y &lang=en, &quieto=1) ----------
+  // ---------- Muestras: ?demo=espera|sala|sala8|sala12|empieza|saca|saca2|uno|dos|tres|turnos|todos|todos5|dos_todos|revela|revela3|revela4|nadie|fin|fin2|fin8|empate|bingo (y &lang=en, &quieto=1, &mas=3 conectados más, &aviso=entra|sale) ----------
   function demo(cual) {
     var VAL = { A: 1, B: 3, C: 3, D: 2, E: 1, F: 4, G: 2, H: 4, I: 1, J: 8, L: 1, M: 3, N: 1, 'Ñ': 8, O: 1, P: 3, Q: 5, R: 1, S: 1, T: 1, U: 1, V: 4, X: 8, Y: 4, Z: 10 };
     var G = 'Ana4,Bruno1,Carla2,Íñigo3,Lucía0,Martín5,Noa1,Zoe6,Pau2,Vera3,Leo0,Iris5'.split(',').map(function (t) { return { n: t.slice(0, -1), c: +t.slice(-1) }; });
@@ -999,7 +1087,7 @@
     function ronda(n, r, d) { d.fase = 'ronda'; d.ronda = r; d.rondas = 10; d.dura = 60; d.desde = Date.now() - 23000; d.atril = 'ERTSOA?'; d.ultima = null; d.jug = { u10: { r: r }, u12: { r: r }, u13: { r: r }, u15: { r: r } }; return varios(n, d); }
     function revela(n, l, d) { ronda(n, 7, d); d.fase = 'revela'; d.revela = l; d.ultima = l[0].p ? l[0] : null; return d; }
     var DADO = j(1, 'DADO', 12, '', [8, 9, 10]), nadie = { k: 'p', w: '', p: 0 };
-    var d = { uid: 'u10', fase: 'juego', idioma: 'es', partida: 'x', n: 8, bolsa: 12, valores: VAL, con: con(4), juegan: [], gente: G.slice(0, 4), puntos: [318, 244, 271, 196], turno: 2, fuera: [], orden: [], gana: -1, mejor: null,
+    var d = { uid: 'u10', fase: 'juego', idioma: 'es', partida: 'x', n: 8, bolsa: 12, valores: VAL, con: con(4), juegan: ['u10', 'u11', 'u12', 'u13'], gente: G.slice(0, 4), puntos: [318, 244, 271, 196], turno: 2, fuera: [], orden: [], gana: -1, mejor: null,
       dijo: [j(0, 'ALTO', 18), DADO, null, j(3, 'QUESO', 27)], ultima: DADO,
       premios: 'T..d...T...d..T.D...t...t...D...D...d.d...D..d..D...d...D..d....D.....D.....t...t...t...t...d...d.d...d..T..d...D...d..T..d...d.d...d...t...t...t...t.....D.....D....d..D...d...D..d..D...d.d...D...D...t...t...D.T..d...T...d..T',
       letras: '....Q..DADO........U..U...........E.ALTO.........S..CASA.......CORRER.........I..............U.P...F.L......D.LECHE.I.....MAÑANA.L.MESA...D.Y..HIJO..B.....APLAZaN..A..........R...R..........D...C.......INVIERNO..........N....' };
@@ -1022,7 +1110,9 @@
     }
     else if (cual === 'bingo') { d.ultima = j(1, 'INVIERNO', 83, '', [202, 203, 204, 205, 207, 208, 209], true); previo = { partida: 'x', n: 0 }; }
     else if (cual === 'espera') d = null;
-    codigo = 'KQMT'; hay = d; pinta();
+    // Los de `mas` miran, o están en la sala; el último, con la app cerrada.
+    G.slice(-(parametro('mas') || 0)).forEach(function (g, i, l) { if (l.length < G.length) d.con['v' + (20 + i)] = { n: g.n, c: g.c, t: 50 + i, z: i && i === l.length - 1 ? Date.now() : 0 }; });
+    codigo = 'KQMT'; hay = d; pinta(); if (parametro('aviso')) avisa(G[9], parametro('aviso') === 'entra');
   }
 
   // ---------- Empieza ----------
@@ -1044,6 +1134,7 @@
   document.addEventListener('keydown', teclas); document.addEventListener('mousemove', mueve);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { late(); despierta(); } });
   addEventListener('online', late);
+  setInterval(function () { if (hay) { pinta(); repasa(conectados(hay)); } }, 20000);
   setInterval(reloj, 250); mueve(); despierta(); afina();
   codigo = guardado();
   if (codigo) empieza(); else estrena();
