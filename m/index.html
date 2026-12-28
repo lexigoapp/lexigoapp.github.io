@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LexiGO</title>
+<meta name="theme-color" content="#0a5560">
+<link rel="icon" href="lexigo.png">
+<!-- La vista previa de WhatsApp no ejecuta el script: va en los seis idiomas y vale igual para una
+     invitación que para un resultado compartido. -->
+<meta property="og:title" content="LexiGO">
+<meta property="og:description" content="El juego de las palabras · The word game · Le jeu des mots · Das Wortspiel · Il gioco delle parole · O jogo das palavras">
+<meta property="og:image" content="https://lexigoapp.github.io/m/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LexiGO">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* La letra de la app, solo con lo que usa esta página: la saca pruebas-web/letra_pagina.py. */
+  @font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(fredoka.woff) format("woff"); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    /* Un trozo de tablero, con alguna casilla de premio. */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cdefs%3E%3Cpattern id='c' width='50' height='50' patternUnits='userSpaceOnUse'%3E%3Crect x='2' y='2' width='46' height='46' rx='9' fill='%23fff' fill-opacity='.06'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='250' height='250' fill='url(%23c)'/%3E%3Cg fill-opacity='.4'%3E%3Crect x='52' y='2' width='46' height='46' rx='9' fill='%233787d6'/%3E%3Crect x='202' y='52' width='46' height='46' rx='9' fill='%23e56f0c'/%3E%3Crect x='2' y='152' width='46' height='46' rx='9' fill='%231f9d54'/%3E%3Crect x='152' y='202' width='46' height='46' rx='9' fill='%23de3a40'/%3E%3C/g%3E%3C/svg%3E") center top,
+      linear-gradient(180deg, #12909a, #0b6c76) fixed;
+    color: #22343c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    text-align: center;
+  }
+  h1, .boton, .fichas { font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 600; }
+  /* Una ficha como las de la app (Fichas.kt): las medidas van en proporción a su lado. */
+  .fichas { display: flex; justify-content: center; gap: calc(var(--lado) * .1); }
+  .fichas span {
+    position: relative; width: var(--lado); height: var(--lado); padding-bottom: calc(var(--lado) * .11);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: calc(var(--lado) * .21);
+    background: linear-gradient(180deg, #fffdf4, #f8ebc9);
+    box-shadow: inset 0 calc(var(--lado) * -.13) 0 #c2935a, 0 calc(var(--lado) * .07) calc(var(--lado) * .1) rgba(7, 42, 51, .3);
+    color: #1e2c35; font-size: calc(var(--lado) * .64); line-height: 1;
+    animation: cae .45s cubic-bezier(.3, 1.6, .5, 1) backwards;
+  }
+  .fichas span:nth-child(2) { animation-delay: .07s; }
+  .fichas span:nth-child(3) { animation-delay: .14s; }
+  .fichas span:nth-child(4) { animation-delay: .21s; }
+  .fichas span:nth-child(5) { animation-delay: .28s; }
+  .fichas span:nth-child(6) { animation-delay: .35s; }
+  .fichas sup { position: absolute; top: .3em; right: .32em; font-size: .42em; line-height: 1; }
+  /* Sin tocar la opacidad: el código se lee aunque el navegador tarde en moverlas. */
+  @keyframes cae { from { transform: translateY(-1.1rem) scale(.75); } }
+  @media (prefers-reduced-motion: reduce) { .fichas span { animation: none; } }
+  #logo { --lado: min(2.9rem, 13.2vw); }
+  main {
+    width: 100%; max-width: 26rem; padding: 1.75rem 1.25rem 1.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    background: linear-gradient(180deg, #fff, #f1f7f7); border-radius: 1.75rem;
+    box-shadow: 0 .75rem 2rem rgba(4, 40, 46, .35);
+  }
+  h1, p { text-wrap: balance; }
+  h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; color: #0a5560; }
+  p { margin: 0; font-size: 1rem; line-height: 1.45; color: #5b6f76; }
+  .nota { font-size: .875rem; }
+  /* El código, en un atril como el de la partida. */
+  #codigo {
+    --lado: 3.5rem; width: 100%; padding: .8rem .75rem 1rem; border-radius: 1.1rem;
+    background: linear-gradient(180deg, #17939d, #0a636d); box-shadow: inset 0 -.25rem 0 #0a4e57;
+  }
+  .boton {
+    width: 100%; min-height: 3.4rem; padding: .55rem 1rem .8rem; border-radius: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; line-height: 1.2; text-decoration: none;
+    background: #fff; color: #0a5560; box-shadow: inset 0 0 0 2px #cfe0e2, inset 0 -.3rem 0 #cfe0e2;
+  }
+  /* Lo primero que hay que tocar, dorado como «Jugar». */
+  .boton.principal { background: linear-gradient(180deg, #ffe9a8, #fcd062); color: #1e2c35; box-shadow: inset 0 -.3rem 0 #c48a17; }
+  .boton:active { transform: translateY(.1rem); }
+  .boton:focus-visible { outline: 3px solid #0e7c86; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="fichas" id="logo" role="img" aria-label="LexiGO"><span>L<sup>1</sup></span><span>E<sup>1</sup></span><span>X<sup>8</sup></span><span>I<sup>1</sup></span><span>G<sup>2</sup></span><span>O<sup>1</sup></span></div>
+<main id="todo">
+  <h1 id="titulo">LexiGO</h1>
+  <p id="sub"></p>
+  <div class="fichas" id="codigo" role="img" hidden></div>
+  <a class="boton" id="abrir" hidden></a>
+  <p id="notiene" hidden></p>
+  <a class="boton" id="play" href="https://play.google.com/store/apps/details?id=dev.tmstudio.lexigo">Google Play</a>
+  <!-- Sin código de país: Apple manda a cada uno a la tienda del suyo. -->
+  <a class="boton" id="appstore" href="https://apps.apple.com/app/id6795663732">App Store</a>
+  <p class="nota" id="luego" hidden></p>
+</main>
+<script>
+  // «Online» es el nombre de la pestaña en Textos.kt, y «Jugar en la tele», el de su botón (tele.titulo).
+  var TEXTOS = {
+    es: {
+      reto: "¡Te retan a una partida!", retoSub: "Abre LexiGO y entrarás directo en la sala.",
+      juego: "El juego de las palabras",
+      juegoSub: "Forma palabras en el tablero, en seis idiomas: contra tus amigos, contra la máquina o en el reto del día.",
+      mal: "Ese enlace no está completo", malSub: "Le falta el código de la sala. Pide que te lo manden otra vez.",
+      abrir: "Abrir en LexiGO", yatengo: "Ya la tengo: abrir LexiGO", notiene: "¿Aún no tienes LexiGO? Es gratis.",
+      play: "Descargar en Google Play", appstore: "Descargar en el App Store",
+      luego: "Cuando la tengas instalada, vuelve aquí y pulsa «Abrir en LexiGO». También puedes escribir el código en la pestaña Online.",
+      pc: "Abre este enlace en el móvil o la tablet donde tengas LexiGO.", codigo: "Código de la sala",
+      tv: "¡A jugar en la tele!", tvSub: "Abre LexiGO y saldrás en la tele con los demás.", tvMal: "Escanea otra vez el código de la tele.",
+      tvLuego: "Cuando la tengas instalada y al día, escanea otra vez el código de la tele. También puedes tocar «Jugar en la tele» en la app y escribir las cuatro letras.", tvCodigo: "Código de la tele"
+    },
+    en: {
+      reto: "You've been challenged!", retoSub: "Open LexiGO and you'll go straight into the room.",
+      juego: "The word game",
+      juegoSub: "Make words on the board in six languages: against friends, against the computer or in the daily challenge.",
+      mal: "That link is incomplete", malSub: "The room code is missing. Ask for the link again.",
+      abrir: "Open in LexiGO", yatengo: "I already have it: open LexiGO", notiene: "Don't have LexiGO yet? It's free.",
+      play: "Get it on Google Play", appstore: "Download on the App Store",
+      luego: "Once it's installed, come back here and tap “Open in LexiGO”. You can also type the code in the Online tab.",
+      pc: "Open this link on the phone or tablet where you have LexiGO.", codigo: "Room code",
+      tv: "Let's play on the TV!", tvSub: "Open LexiGO and you'll show up on the TV with everyone else.", tvMal: "Scan the code on the TV again.",
+      tvLuego: "Once it's installed and up to date, scan the code on the TV again. You can also tap “Play on your TV” in the app and type the four letters.", tvCodigo: "TV code"
+    },
+    fr: {
+      reto: "On te défie !", retoSub: "Ouvre LexiGO et tu entreras directement dans le salon.",
+      juego: "Le jeu des mots",
+      juegoSub: "Forme des mots sur le plateau, en six langues : contre tes amis, contre la machine ou dans le défi du jour.",
+      mal: "Ce lien est incomplet", malSub: "Il manque le code du salon. Demande qu'on te le renvoie.",
+      abrir: "Ouvrir dans LexiGO", yatengo: "Je l'ai déjà : ouvrir LexiGO", notiene: "Pas encore LexiGO ? C'est gratuit.",
+      play: "Télécharger sur Google Play", appstore: "Télécharger dans l'App Store",
+      luego: "Une fois l'appli installée, reviens ici et touche « Ouvrir dans LexiGO ». Tu peux aussi saisir le code dans l'onglet En ligne.",
+      pc: "Ouvre ce lien sur le téléphone ou la tablette où tu as LexiGO.", codigo: "Code du salon",
+      tv: "On joue sur la télé !", tvSub: "Ouvre LexiGO et tu apparaîtras sur la télé avec les autres.", tvMal: "Scanne à nouveau le code de la télé.",
+      tvLuego: "Une fois l'appli installée et à jour, scanne à nouveau le code de la télé. Tu peux aussi toucher « Jouer sur la télé » dans l'appli et écrire les quatre lettres.", tvCodigo: "Code de la télé"
+    },
+    de: {
+      reto: "Du wirst herausgefordert!", retoSub: "Öffne LexiGO und du bist direkt im Raum.",
+      juego: "Das Wortspiel",
+      juegoSub: "Bilde Wörter auf dem Brett, in sechs Sprachen: gegen Freunde, gegen den Computer oder im Tagesrätsel.",
+      mal: "Dieser Link ist unvollständig", malSub: "Der Raumcode fehlt. Lass dir den Link noch einmal schicken.",
+      abrir: "In LexiGO öffnen", yatengo: "Hab ich schon: LexiGO öffnen", notiene: "Noch kein LexiGO? Es ist kostenlos.",
+      play: "Bei Google Play laden", appstore: "Im App Store laden",
+      luego: "Komm nach der Installation hierher zurück und tippe auf „In LexiGO öffnen“. Du kannst den Code auch im Tab „Online“ eingeben.",
+      pc: "Öffne diesen Link auf dem Handy oder Tablet, auf dem du LexiGO hast.", codigo: "Raumcode",
+      tv: "Wir spielen am Fernseher!", tvSub: "Öffne LexiGO und du bist mit den anderen am Fernseher zu sehen.", tvMal: "Scanne noch einmal den Code am Fernseher.",
+      tvLuego: "Wenn die App installiert und aktuell ist, scanne noch einmal den Code am Fernseher. Du kannst in der App auch auf „Am Fernseher spielen“ tippen und die vier Buchstaben eingeben.", tvCodigo: "Code am Fernseher"
+    },
+    it: {
+      reto: "Ti sfidano a una partita!", retoSub: "Apri LexiGO ed entri subito nella stanza.",
+      juego: "Il gioco delle parole",
+      juegoSub: "Forma parole sul tabellone, in sei lingue: contro gli amici, contro il computer o nella sfida del giorno.",
+      mal: "Questo link è incompleto", malSub: "Manca il codice della stanza. Chiedi che te lo rimandino.",
+      abrir: "Apri in LexiGO", yatengo: "Ce l'ho già: apri LexiGO", notiene: "Non hai ancora LexiGO? È gratis.",
+      play: "Scarica da Google Play", appstore: "Scarica dall'App Store",
+      luego: "Quando l'hai installata, torna qui e tocca «Apri in LexiGO». Puoi anche scrivere il codice nella scheda Online.",
+      pc: "Apri questo link sul telefono o sul tablet in cui hai LexiGO.", codigo: "Codice della stanza",
+      tv: "Si gioca sulla TV!", tvSub: "Apri LexiGO e comparirai sulla TV con gli altri.", tvMal: "Inquadra di nuovo il codice della TV.",
+      tvLuego: "Quando l'hai installata e aggiornata, inquadra di nuovo il codice della TV. Puoi anche toccare «Gioca sulla TV» nell'app e scrivere le quattro lettere.", tvCodigo: "Codice della TV"
+    },
+    pt: {
+      reto: "Desafiaram-te para uma partida!", retoSub: "Abre o LexiGO e entras logo na sala.",
+      juego: "O jogo das palavras",
+      juegoSub: "Forma palavras no tabuleiro, em seis idiomas: contra os amigos, contra a máquina ou no desafio do dia.",
+      mal: "Este link está incompleto", malSub: "Falta o código da sala. Pede que te enviem o link outra vez.",
+      abrir: "Abrir no LexiGO", yatengo: "Já o tenho: abrir o LexiGO", notiene: "Ainda não tens o LexiGO? É grátis.",
+      play: "Descarregar no Google Play", appstore: "Descarregar na App Store",
+      luego: "Depois de o instalares, volta aqui e toca em «Abrir no LexiGO». Também podes escrever o código no separador Online.",
+      pc: "Abre este link no telemóvel ou tablet onde tens o LexiGO.", codigo: "Código da sala",
+      tv: "Vamos jogar na TV!", tvSub: "Abre o LexiGO e apareces na TV com os outros.", tvMal: "Lê outra vez o código da TV.",
+      tvLuego: "Depois de o instalares ou atualizares, lê outra vez o código da TV. Também podes tocar em «Jogar na TV» na app e escrever as quatro letras.", tvCodigo: "Código da TV"
+    }
+  };
+
+  function pon(id, texto) {
+    var e = document.getElementById(id);
+    e.textContent = texto;
+    e.hidden = false;
+    return e;
+  }
+
+  var idiomas = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  var idioma = Array.prototype.map.call(idiomas, function (i) { return i.slice(0, 2).toLowerCase(); })
+    .filter(function (i) { return TEXTOS[i]; })[0] || "en";
+  var t = TEXTOS[idioma];
+  document.documentElement.lang = idioma;
+
+  // Cuatro casos: con código es una invitación; con las letras de una tele (`CodigoTele`), el QR que enseña la página de la
+  // tele; sin nada, un resultado compartido (`Compartir`); y con un código a medias, un enlace que se ha cortado al copiarlo.
+  var CIFRAS = 4;
+  var params = new URLSearchParams(location.search);
+  var bruto = params.has("tv") ? params.get("tv") : params.has("c") ? params.get("c") : params.get("code");
+  var tele = params.has("tv");
+  var codigo = tele ? (bruto || "").toUpperCase() : (bruto || "").replace(/\D/g, "");
+  var invita = tele ? /^[BCDFGHJKLMNPQRSTVWXZ]{4}$/.test(codigo) : codigo.length === CIFRAS;
+  var falla = bruto !== null && !invita;
+  if (tele) t = { reto: t.tv, retoSub: t.tvSub, mal: t.mal, malSub: t.tvMal, abrir: t.abrir, yatengo: t.yatengo, notiene: t.notiene,
+    play: t.play, appstore: t.appstore, luego: t.tvLuego, pc: t.pc, codigo: t.tvCodigo };
+
+  // Las tabletas piden la web «de ordenador» y no dicen que son Android: se las conoce por el procesador y la pantalla táctil.
+  var android = /android/i.test(navigator.userAgent) || (/linux (arm|aarch)/i.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  // El iPad dice ser un Mac, pero con pantalla táctil.
+  var ios = !android && (/iphone|ipad|ipod/i.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+
+  pon("titulo", invita ? t.reto : falla ? t.mal : t.juego);
+  pon("sub", invita ? t.retoSub : falla ? t.malSub : t.juegoSub);
+  var play = pon("play", t.play), appstore = pon("appstore", t.appstore);
+  play.hidden = ios;
+  appstore.hidden = android;
+
+  if (invita) {
+    var caja = document.getElementById("codigo");
+    codigo.split("").forEach(function (cifra) {
+      var ficha = document.createElement("span");
+      ficha.textContent = cifra;
+      caja.appendChild(ficha);
+    });
+    caja.setAttribute("aria-label", t.codigo + ": " + codigo.split("").join(" "));
+    caja.hidden = false;
+    pon("notiene", t.notiene);
+  }
+
+  if (android || ios) {
+    // En Android, un solo enlace: abre la app o, si no está (o es de antes de la tele), su ficha. En iPhone no hay nada así.
+    var destino = (tele && invita ? "tele/" : "join/") + (invita ? codigo : "");
+    var intento = function (siNo) {
+      return "intent://" + destino + "#Intent;scheme=lexigo;package=dev.tmstudio.lexigo;" +
+        "S.browser_fallback_url=" + encodeURIComponent(siNo) + ";end";
+    };
+    var enlace = android ? intento(play.href) : "lexigo://" + destino;
+    var abrir = pon("abrir", invita ? t.abrir : t.yatengo);
+    abrir.href = enlace;
+    if (invita) {
+      abrir.className += " principal";
+      pon("luego", t.luego);
+    } else {
+      (android ? play : appstore).className += " principal";
+      document.getElementById("todo").appendChild(abrir);
+    }
+
+    // Quien escanea la tele quiere entrar ya. En Android se intenta sin que toque nada: con la app se abre, y si no está se
+    // vuelve aquí con `x=1`, se lee un momento de qué va y se abre su ficha. Con `x=2`, al volver ya no salta otra vez.
+    if (android && tele && invita) {
+      var x = params.get("x"), otra = function (n) { return location.pathname + "?tv=" + codigo + "&x=" + n; };
+      if (!x) location.replace(intento(location.origin + otra(1)));
+      else if (x === "1") setTimeout(function () { history.replaceState(null, "", otra(2)); location.href = play.href; }, 1500);
+    }
+
+    // En un iPhone sin la app, saltar solo enseña un error de Safari («la dirección no es válida»), que es
+    // lo primero que veía quien aún no la tenía. Así que solo se salta si desde aquí ya se abrió otra vez.
+    if (ios && invita) {
+      var salto = 0;
+      abrir.addEventListener("click", function () { salto = Date.now(); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && Date.now() - salto < 15000) try { localStorage.setItem("lexigo", "1"); } catch (e) {}
+      });
+      try {
+        if (localStorage.getItem("lexigo")) {
+          localStorage.removeItem("lexigo");
+          setTimeout(function () { salto = Date.now(); location.href = enlace; }, 250);
+        }
+      } catch (e) {}
+    }
+  } else if (invita) {
+    pon("luego", t.pc);
+  }
+</script>
+</body>
+</html>
