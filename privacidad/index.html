@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LexiGO · Política de privacidad · Privacy Policy</title>
+<meta name="description" content="Qué datos trata LexiGO, para qué, quién los ve y cómo borrarlos. · What data LexiGO handles, what for, who sees it and how to delete it.">
+<meta name="theme-color" content="#0a5560">
+<link rel="icon" href="../lexigo.png">
+<!-- La enlazan la app (Enlaces.kt y Enlaces.swift) y las dos tiendas. Los seis idiomas dicen lo mismo: lo mira
+     pruebas-web/prueba-politica.mjs. Si cambia lo que hacen la app o el servidor, cambia aquí también, y la fecha. -->
+<style>
+  @font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(../fredoka.woff) format("woff"); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
+    padding: calc(1.75rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    /* El mismo trozo de tablero que la página de las invitaciones. */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cdefs%3E%3Cpattern id='c' width='50' height='50' patternUnits='userSpaceOnUse'%3E%3Crect x='2' y='2' width='46' height='46' rx='9' fill='%23fff' fill-opacity='.06'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='250' height='250' fill='url(%23c)'/%3E%3Cg fill-opacity='.4'%3E%3Crect x='52' y='2' width='46' height='46' rx='9' fill='%233787d6'/%3E%3Crect x='202' y='52' width='46' height='46' rx='9' fill='%23e56f0c'/%3E%3Crect x='2' y='152' width='46' height='46' rx='9' fill='%231f9d54'/%3E%3Crect x='152' y='202' width='46' height='46' rx='9' fill='%23de3a40'/%3E%3C/g%3E%3C/svg%3E") center top,
+      linear-gradient(180deg, #12909a, #0b6c76) fixed;
+    color: #22343c; line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  h2, h3, .fichas { font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 600; }
+  .fichas { --lado: min(2.6rem, 12vw); display: flex; gap: calc(var(--lado) * .1); text-decoration: none; }
+  .fichas span {
+    position: relative; width: var(--lado); height: var(--lado); padding-bottom: calc(var(--lado) * .11);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: calc(var(--lado) * .21);
+    background: linear-gradient(180deg, #fffdf4, #f8ebc9);
+    box-shadow: inset 0 calc(var(--lado) * -.13) 0 #c2935a, 0 calc(var(--lado) * .07) calc(var(--lado) * .1) rgba(7, 42, 51, .3);
+    color: #1e2c35; font-size: calc(var(--lado) * .64); line-height: 1;
+  }
+  .fichas sup { position: absolute; top: .3em; right: .32em; font-size: .42em; line-height: 1; }
+  .idiomas { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 46rem; }
+  .idiomas a {
+    min-height: 2.75rem; padding: .4rem 1rem; border-radius: 1.4rem; display: flex; align-items: center;
+    background: #0a5560; color: #fff; font-weight: 600; text-decoration: none;
+  }
+  .idiomas a.on { background: #fff; color: #0a5560; }
+  main {
+    width: 100%; max-width: 46rem; padding: clamp(1.25rem, 5vw, 2.5rem);
+    background: #fff; border-radius: 1.75rem; box-shadow: 0 .75rem 2rem rgba(4, 40, 46, .35);
+    overflow-wrap: anywhere;
+  }
+  h2, h3 { text-wrap: balance; }
+  h2 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; color: #0a5560; }
+  h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; line-height: 1.3; color: #0e7c86; }
+  p { margin: 0 0 .75rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+  li { margin-bottom: .5rem; }
+  li::marker { color: #0e7c86; }
+  /* «En resumen», que es lo que lee casi todo el mundo. */
+  h3:first-of-type + ul { padding: 1rem 1.1rem .6rem 2.3rem; background: #eef6f6; border-radius: 1.1rem; }
+  main a { color: #0a6b75; }
+  a:focus-visible { outline: 3px solid #fcd062; outline-offset: 3px; border-radius: .4rem; }
+  main a:focus-visible { outline-color: #0e7c86; }
+  /* Sin JavaScript salen los seis, uno detrás de otro, y los botones de arriba saltan a cada uno. */
+  .idioma + .idioma { margin-top: 3rem; padding-top: 2.5rem; border-top: 2px solid #cfe0e2; }
+  .js .idioma { display: none; margin: 0; padding: 0; border: 0; }
+  .js .idioma.on { display: block; }
+  footer { color: #fff; font-size: .875rem; }
+  @media print { body { background: none; } .idiomas, .fichas { display: none; } main { box-shadow: none; } footer { color: inherit; } }
+</style>
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="fichas" href="../m/" aria-label="LexiGO"><span>L<sup>1</sup></span><span>E<sup>1</sup></span><span>X<sup>8</sup></span><span>I<sup>1</sup></span><span>G<sup>2</sup></span><span>O<sup>1</sup></span></a>
+<nav class="idiomas" aria-label="Idioma · Language"><a href="#es" data-l="es" lang="es">Español</a><a href="#en" data-l="en" lang="en">English</a><a href="#fr" data-l="fr" lang="fr">Français</a><a href="#de" data-l="de" lang="de">Deutsch</a><a href="#it" data-l="it" lang="it">Italiano</a><a href="#pt" data-l="pt" lang="pt">Português</a></nav>
+<main>
+<section id="es" lang="es" class="idioma">
+<h2>Política de privacidad de LexiGO</h2>
+<p><strong>Última actualización:</strong> 29 de diciembre de 2026</p>
+<p>LexiGO es un juego de palabras de <strong>TMStudio.dev</strong>, responsable del tratamiento de tus datos. Aquí se explica qué datos trata la app, para qué, quién los ve y cómo borrarlos. Para cualquier duda o solicitud, escribe a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>En resumen</h3>
+<ul>
+  <li>Puedes jugar <strong>sin cuenta</strong>: contra la máquina, el camino de niveles o el reto del día. Tu progreso se queda en tu dispositivo.</li>
+  <li>Para jugar online con otras personas hay que iniciar sesión. Entonces se guarda lo que hace falta para el juego: quién eres, con quién juegas y qué habéis jugado. En la tele basta con un nombre.</li>
+  <li>Los demás jugadores ven tu nombre, tu @usuario, tu foto y tus resultados. <strong>Tu correo no se enseña a nadie.</strong></li>
+  <li>Los anuncios se piden <strong>siempre sin personalizar</strong>. No vendemos tus datos ni usamos herramientas de análisis.</li>
+  <li>La app no pide tu ubicación, tus contactos ni el micrófono.</li>
+  <li>La cámara solo se abre si pulsas «Escanear el código» para jugar en la tele. Sirve para leer ese código QR: no se guarda ni se envía ninguna imagen.</li>
+  <li>Puedes borrar tu cuenta desde la propia app.</li>
+</ul>
+<h3>1. Si juegas sin cuenta</h3>
+<p>Las partidas contra la máquina, el nivel por el que vas, las monedas y los ajustes se guardan solo en tu dispositivo. Al desinstalar la app se pierden, salvo que tu móvil los incluya en su propia copia de seguridad.</p>
+<p>Para jugar en la tele basta con un nombre. Ese nombre, lo que juegas y tus puntos salen en ella, y también los puede ver quien tenga el código de la sala. Se guardan en Cloud Firestore, de Google, junto a un identificador que no dice quién eres. La sala se borra en dos días como mucho; el identificador se queda en Firebase, sin tu nombre.</p>
+<h3>2. Si inicias sesión</h3>
+<p>Puedes entrar con Google, con Apple, con correo y contraseña o, en iPhone y iPad, con Game Center. La cuenta la lleva Firebase Authentication, de Google, que guarda un identificador y, si esa forma de entrar los da, tu nombre, tu foto y tu correo. Con Apple puedes ocultar el correo. Nosotros no vemos tu contraseña.</p>
+<p>Con la cuenta, en Cloud Firestore (también de Google) se guardan:</p>
+<ul>
+  <li><strong>Tu perfil</strong>: nombre, @usuario, foto, idiomas en los que juegas, con qué servicio entras, fecha de alta, última vez que entraste, división y estadísticas. El nombre y el @usuario los puedes cambiar cuando quieras.</li>
+  <li><strong>Lo que juegas</strong>: partidas, duelos y salas, con el nombre de quienes jugáis, las jugadas y los puntos.</li>
+  <li><strong>Los mensajes</strong> que escribes en una partida o a otro jugador.</li>
+  <li><strong>Tus amigos, tus retos y a quién has bloqueado.</strong></li>
+  <li><strong>Tus puntos de la liga</strong> del mes y, para la liga de tu país, el que tiene puesto tu dispositivo en sus ajustes de región. No se usa el GPS.</li>
+  <li><strong>El identificador de avisos</strong> de tu dispositivo y el idioma de la app, para avisarte cuando te toca jugar, te retan o te escriben. Los avisos se quitan en los ajustes del dispositivo.</li>
+  <li><strong>Que estás en la app</strong>: mientras la tienes abierta se apunta la hora y en qué idiomas juegas, para que quien busque rival al azar pueda preguntarte si juegas. La app no se lo enseña a nadie, y al salir se borra (si te quedas sin conexión, en dos días como mucho). Se quita en los ajustes, en «Retos al azar».</li>
+  <li><strong>Las denuncias</strong> que haces: a quién, por qué y en qué partida.</li>
+</ul>
+<p>Nuestro servidor lee las partidas, los retos y los mensajes nuevos para mandar esos avisos y llevar las estadísticas y la liga.</p>
+<h3>3. Qué ven los demás</h3>
+<p>Cualquiera que haya iniciado sesión puede ver tu perfil y tus puntos de la liga. En una partida, los demás jugadores ven además tus jugadas y tus mensajes. Si juegas en la tele, tu nombre, tus jugadas y tus puntos salen en ella, y los puede ver quien tenga el código de la sala. Tu correo, tu lista de amigos y a quién has bloqueado no se enseñan a nadie.</p>
+<h3>4. Anuncios</h3>
+<p>Los sirve Google AdMob. La app los pide siempre sin personalizar: no se eligen por lo que haces en otras apps o webs. Aun así, Google trata tu dirección IP, datos técnicos de tu dispositivo y, en Android, su identificador de publicidad, para enseñarlos, no repetirlos demasiado, medirlos y evitar fraudes, según <a href="https://policies.google.com/technologies/ads">su política de anuncios</a>. Con LexiGO Plus o con la compra «Quitar los anuncios» desaparecen los del menú y los de fin de partida; los vídeos con premio solo salen si los pides tú.</p>
+<p>Si estás en Europa, la primera vez un formulario de Google te pregunta qué permites hacer con tus datos. Puedes cambiar la respuesta cuando quieras en los ajustes de la app, en «Privacidad de los anuncios».</p>
+<h3>5. Compras</h3>
+<p>Las cobra Google Play o Apple, según tu dispositivo. Nosotros no vemos tu tarjeta ni tus datos de pago: la tienda solo le dice a la app qué tienes comprado.</p>
+<h3>6. El significado de las palabras</h3>
+<p>Al tocar una palabra para ver qué significa, la app la busca en diccionarios públicos de internet: Wikcionario y Wikipedia (Fundación Wikimedia), el de la RAE a través de rae-api.com, y dictionaryapi.dev. Se envían la palabra, la versión de la app y la de tu sistema; nada de tu cuenta. Como cualquier página web, esos servicios ven tu dirección IP.</p>
+<h3>7. Con quién se comparten</h3>
+<ul>
+  <li><strong>Con los demás jugadores</strong>: lo del apartado 3.</li>
+  <li><strong>Con Google</strong>: Firebase (cuentas, partidas, mensajes y avisos), AdMob (anuncios) y Google Play (compras). <a href="https://firebase.google.com/support/privacy">Privacidad en Firebase</a> · <a href="https://policies.google.com/privacy">Política de Google</a></li>
+  <li><strong>Con Apple</strong>: Iniciar sesión con Apple, Game Center, avisos y compras en iPhone y iPad. <a href="https://www.apple.com/legal/privacy/">Política de Apple</a></li>
+  <li><strong>Con los diccionarios</strong>: lo del apartado 6.</li>
+  <li><strong>Con GitHub</strong>, que aloja nuestra web (la página de la tele y la de las invitaciones): registra la dirección IP de quien la visita, por seguridad. La web no usa cookies; solo recuerda en ese navegador cosas como el idioma o el código de la sala. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Política de GitHub</a></li>
+</ul>
+<p>Estas empresas pueden tratar datos fuera de tu país, incluido Estados Unidos, con las garantías que explican en sus políticas. No vendemos ni cedemos tus datos a nadie más.</p>
+<h3>8. Cuánto tiempo se guardan</h3>
+<ul>
+  <li><strong>Perfil, amigos, bloqueos y puntos de la liga</strong>: mientras tengas la cuenta.</li>
+  <li><strong>Partidas y duelos, con sus mensajes</strong>: alrededor de una semana después de terminar o de la última vez que alguien los abra.</li>
+  <li><strong>Retos, salas y búsquedas de rival</strong>: como mucho, un mes.</li>
+  <li><strong>Lo que se juega en la tele</strong>: como mucho, dos días.</li>
+  <li><strong>Mensajes fuera de las partidas</strong>: mientras los dos tengáis cuenta.</li>
+  <li><strong>Denuncias</strong>: el tiempo que haga falta para revisarlas. Los mensajes entre esas dos personas se guardan hasta 30 días después, aunque una borre su cuenta.</li>
+</ul>
+<h3>9. Cómo borrar tu cuenta y tus datos</h3>
+<p>En la app, toca tu avatar en la pantalla de inicio y pulsa <strong>«Eliminar mi perfil»</strong>. Por seguridad, puede pedirte que vuelvas a entrar. Se borran tu cuenta, tu perfil, tu @usuario, tus amigos, tus retos y tus puntos de la liga, y te retiras de las partidas que tengas a medias.</p>
+<p>Dos cosas tardan un poco más: las partidas que ya has jugado, alrededor de una semana desde la última vez que alguien las abra, y los mensajes que has escrito fuera de ellas, hasta el día siguiente. El progreso guardado en tu dispositivo se va al desinstalar la app.</p>
+<p>Si no puedes entrar, escríbenos a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a> desde el correo de tu cuenta y la borramos nosotros en un máximo de 30 días.</p>
+<h3>10. Menores</h3>
+<p>LexiGO no está dirigida a menores de 13 años y no les pedimos datos a sabiendas. Si crees que un menor a tu cargo ha creado una cuenta, escríbenos y la borramos.</p>
+<h3>11. Tus derechos</h3>
+<p>Puedes pedirnos ver, corregir, borrar o llevarte tus datos, y oponerte a que se traten: escribe a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. Si vives en la Unión Europea, también puedes reclamar ante la autoridad de protección de datos de tu país.</p>
+<h3>12. Cambios</h3>
+<p>Si esta política cambia, se actualizará esta página, con la nueva fecha arriba. Si el cambio es importante, te avisaremos en la app.</p>
+</section>
+<section id="en" lang="en" class="idioma">
+<h2>LexiGO Privacy Policy</h2>
+<p><strong>Last updated:</strong> 29 December 2026</p>
+<p>LexiGO is a word game by <strong>TMStudio.dev</strong>, the controller of your data. This page explains what data the app handles, what for, who sees it and how to delete it. For any question or request, write to <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>In short</h3>
+<ul>
+  <li>You can play <strong>without an account</strong>: against the computer, the level path or the daily challenge. Your progress stays on your device.</li>
+  <li>To play online with other people you need to sign in. We then store what the game needs: who you are, who you play with and what you have played. On the TV, a name is enough.</li>
+  <li>Other players see your name, your @username, your photo and your results. <strong>Your email is never shown to anyone.</strong></li>
+  <li>Ads are <strong>always requested as non-personalised</strong>. We don't sell your data and we don't use analytics tools.</li>
+  <li>The app doesn't ask for your location, your contacts or the microphone.</li>
+  <li>The camera only opens if you tap “Scan the code” to play on the TV. It's used to read that QR code: no image is saved or sent.</li>
+  <li>You can delete your account from within the app.</li>
+</ul>
+<h3>1. If you play without an account</h3>
+<p>Games against the computer, the level you have reached, your coins and your settings are stored only on your device. They are lost when you uninstall the app, unless your phone includes them in its own backup.</p>
+<p>To play on the TV, a name is enough. That name, what you play and your points appear on it, and anyone with the room code can see them too. They are stored in Google's Cloud Firestore, along with an identifier that does not say who you are. The room is deleted within two days; the identifier stays in Firebase, without your name.</p>
+<h3>2. If you sign in</h3>
+<p>You can sign in with Google, Apple, email and password or, on iPhone and iPad, Game Center. Accounts are handled by Google's Firebase Authentication, which stores an identifier and, if that sign-in method provides them, your name, photo and email. With Apple you can hide your email. We never see your password.</p>
+<p>With your account, the following is stored in Cloud Firestore (also from Google):</p>
+<ul>
+  <li><strong>Your profile</strong>: name, @username, photo, the languages you play in, which service you sign in with, the date you joined, the last time you signed in, division and statistics. You can change your name and @username whenever you like.</li>
+  <li><strong>What you play</strong>: games, duels and rooms, with the names of the players, the moves and the points.</li>
+  <li><strong>The messages</strong> you write in a game or to another player.</li>
+  <li><strong>Your friends, your challenges and who you have blocked.</strong></li>
+  <li><strong>Your league points</strong> for the month and, for your country's league, the country in your device's region settings. GPS is not used.</li>
+  <li><strong>Your device's notification identifier</strong> and the app language, so we can tell you when it's your turn, someone challenges you or someone writes to you. You can turn notifications off in your device settings.</li>
+  <li><strong>That you are in the app</strong>: while it is open, the time and the languages you play in are noted, so that anyone looking for a random opponent can ask you to play. The app shows this to no one, and it is deleted when you leave (within two days if you lose your connection). You can turn it off in the settings, under “Random challenges”.</li>
+  <li><strong>The reports</strong> you make: who, why and in which game.</li>
+</ul>
+<p>Our server reads new games, challenges and messages in order to send those notifications and to keep the statistics and the league.</p>
+<h3>3. What others can see</h3>
+<p>Anyone who has signed in can see your profile and your league points. In a game, the other players also see your moves and your messages. If you play on the TV, your name, your moves and your points appear on it, and anyone with the room code can see them. Your email, your friends list and who you have blocked are not shown to anyone.</p>
+<h3>4. Ads</h3>
+<p>Ads are served by Google AdMob. The app always requests them as non-personalised: they are not chosen based on what you do in other apps or websites. Even so, Google processes your IP address, technical data about your device and, on Android, its advertising identifier, in order to show them, avoid repeating them too often, measure them and prevent fraud, as described in <a href="https://policies.google.com/technologies/ads">its advertising policy</a>. With LexiGO Plus or the “Remove ads” purchase, the ones in the menu and at the end of a game go away; reward videos only appear if you ask for them.</p>
+<p>If you are in Europe, the first time a Google form asks what you allow to be done with your data. You can change your answer whenever you like in the app's settings, under “Ad privacy”.</p>
+<h3>5. Purchases</h3>
+<p>Payments are handled by Google Play or Apple, depending on your device. We don't see your card or your payment details: the store only tells the app what you have bought.</p>
+<h3>6. The meaning of words</h3>
+<p>When you tap a word to see what it means, the app looks it up in public online dictionaries: Wiktionary and Wikipedia (Wikimedia Foundation), the RAE dictionary through rae-api.com, and dictionaryapi.dev. We send the word, the app version and your system version; nothing about your account. Like any website, those services see your IP address.</p>
+<h3>7. Who it is shared with</h3>
+<ul>
+  <li><strong>Other players</strong>: what section 3 describes.</li>
+  <li><strong>Google</strong>: Firebase (accounts, games, messages and notifications), AdMob (ads) and Google Play (purchases). <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a> · <a href="https://policies.google.com/privacy">Google's policy</a></li>
+  <li><strong>Apple</strong>: Sign in with Apple, Game Center, notifications and purchases on iPhone and iPad. <a href="https://www.apple.com/legal/privacy/">Apple's policy</a></li>
+  <li><strong>The dictionaries</strong>: what section 6 describes.</li>
+  <li><strong>GitHub</strong>, which hosts our website (the TV page and the invitation page): it logs visitors' IP addresses for security. The website doesn't use cookies; it only remembers things like the language or the room code in that browser. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's policy</a></li>
+</ul>
+<p>These companies may process data outside your country, including in the United States, with the safeguards described in their policies. We don't sell your data or pass it on to anyone else.</p>
+<h3>8. How long it is kept</h3>
+<ul>
+  <li><strong>Profile, friends, blocks and league points</strong>: for as long as you have the account.</li>
+  <li><strong>Games and duels, with their messages</strong>: about a week after they end or after someone last opens them.</li>
+  <li><strong>Challenges, rooms and searches for an opponent</strong>: a month at most.</li>
+  <li><strong>What is played on the TV</strong>: two days at most.</li>
+  <li><strong>Messages outside games</strong>: for as long as you both have an account.</li>
+  <li><strong>Reports</strong>: for as long as it takes to review them. The messages between those two people are kept for up to 30 days afterwards, even if one of them deletes their account.</li>
+</ul>
+<h3>9. How to delete your account and your data</h3>
+<p>In the app, tap your avatar on the home screen and then <strong>“Delete my profile”</strong>. For security, you may be asked to sign in again. Your account, your profile, your @username, your friends, your challenges and your league points are deleted, and you withdraw from any unfinished games.</p>
+<p>Two things take a little longer: games you have already played, about a week after someone last opens them, and messages you wrote outside them, until the next day. The progress stored on your device goes away when you uninstall the app.</p>
+<p>If you can't sign in, write to <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a> from your account's email address and we will delete it for you within 30 days.</p>
+<h3>10. Children</h3>
+<p>LexiGO is not aimed at children under 13 and we don't knowingly ask them for data. If you think a child in your care has created an account, write to us and we will delete it.</p>
+<h3>11. Your rights</h3>
+<p>You can ask us to see, correct, delete or take your data with you, and object to its processing: write to <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. If you live in the European Union, you can also complain to your country's data protection authority.</p>
+<h3>12. Changes</h3>
+<p>If this policy changes, this page will be updated, with the new date at the top. If the change is important, we will tell you in the app.</p>
+</section>
+<section id="fr" lang="fr" class="idioma">
+<h2>Politique de confidentialité de LexiGO</h2>
+<p><strong>Dernière mise à jour :</strong> 29 décembre 2026</p>
+<p>LexiGO est un jeu de mots de <strong>TMStudio.dev</strong>, responsable du traitement de tes données. Cette page explique quelles données l'appli traite, pourquoi, qui les voit et comment les supprimer. Pour toute question ou demande, écris à <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>En bref</h3>
+<ul>
+  <li>Tu peux jouer <strong>sans compte</strong> : contre la machine, le parcours de niveaux ou le défi du jour. Ta progression reste sur ton appareil.</li>
+  <li>Pour jouer en ligne avec d'autres personnes, il faut se connecter. On garde alors ce qu'il faut pour le jeu : qui tu es, avec qui tu joues et ce que vous avez joué. Sur la télé, un nom suffit.</li>
+  <li>Les autres joueurs voient ton nom, ton @pseudo, ta photo et tes résultats. <strong>Ton adresse e-mail n'est montrée à personne.</strong></li>
+  <li>Les publicités sont <strong>toujours demandées sans personnalisation</strong>. Nous ne vendons pas tes données et n'utilisons pas d'outils d'analyse.</li>
+  <li>L'appli ne demande ni ta position, ni tes contacts, ni le micro.</li>
+  <li>L'appareil photo ne s'ouvre que si tu appuies sur « Scanner le code » pour jouer sur la télé. Il sert à lire ce code QR : aucune image n'est enregistrée ni envoyée.</li>
+  <li>Tu peux supprimer ton compte depuis l'appli.</li>
+</ul>
+<h3>1. Si tu joues sans compte</h3>
+<p>Les parties contre la machine, le niveau atteint, les pièces et les réglages sont gardés uniquement sur ton appareil. Ils disparaissent si tu désinstalles l'appli, sauf si ton téléphone les inclut dans sa propre sauvegarde.</p>
+<p>Pour jouer sur la télé, un nom suffit. Ce nom, ce que tu joues et tes points s'y affichent, et toute personne qui a le code du salon peut aussi les voir. Ils sont gardés dans Cloud Firestore, de Google, avec un identifiant qui ne dit pas qui tu es. Le salon est effacé au bout de deux jours au plus ; l'identifiant reste dans Firebase, sans ton nom.</p>
+<h3>2. Si tu te connectes</h3>
+<p>Tu peux te connecter avec Google, Apple, une adresse e-mail et un mot de passe ou, sur iPhone et iPad, Game Center. Le compte est géré par Firebase Authentication, de Google, qui garde un identifiant et, si ce mode de connexion les fournit, ton nom, ta photo et ton adresse e-mail. Avec Apple, tu peux masquer ton adresse. Nous ne voyons jamais ton mot de passe.</p>
+<p>Avec le compte, voici ce qui est gardé dans Cloud Firestore (également de Google) :</p>
+<ul>
+  <li><strong>Ton profil</strong> : nom, @pseudo, photo, langues dans lesquelles tu joues, service utilisé pour te connecter, date d'inscription, dernière connexion, division et statistiques. Tu peux changer ton nom et ton @pseudo quand tu veux.</li>
+  <li><strong>Ce que tu joues</strong> : parties, duels et salons, avec le nom des joueurs, les coups et les points.</li>
+  <li><strong>Les messages</strong> que tu écris dans une partie ou à un autre joueur.</li>
+  <li><strong>Tes amis, tes défis et les joueurs que tu as bloqués.</strong></li>
+  <li><strong>Tes points de ligue</strong> du mois et, pour la ligue de ton pays, celui des réglages de région de ton appareil. Le GPS n'est pas utilisé.</li>
+  <li><strong>L'identifiant de notification</strong> de ton appareil et la langue de l'appli, pour te prévenir quand c'est à toi, qu'on te défie ou qu'on t'écrit. Les notifications se désactivent dans les réglages de l'appareil.</li>
+  <li><strong>Que tu es dans l'appli</strong> : tant qu'elle est ouverte, on note l'heure et les langues dans lesquelles tu joues, pour que quelqu'un qui cherche un adversaire au hasard puisse te proposer une partie. L'appli ne le montre à personne, et c'est effacé quand tu la quittes (en deux jours au plus si tu perds la connexion). Ça se désactive dans les réglages, dans « Défis au hasard ».</li>
+  <li><strong>Les signalements</strong> que tu fais : qui, pourquoi et dans quelle partie.</li>
+</ul>
+<p>Notre serveur lit les nouvelles parties, les défis et les messages pour envoyer ces notifications et tenir les statistiques et la ligue.</p>
+<h3>3. Ce que voient les autres</h3>
+<p>Toute personne connectée peut voir ton profil et tes points de ligue. Dans une partie, les autres joueurs voient aussi tes coups et tes messages. Si tu joues sur la télé, ton nom, tes coups et tes points s'y affichent, et toute personne qui a le code du salon peut les voir. Ton adresse e-mail, ta liste d'amis et les joueurs que tu as bloqués ne sont montrés à personne.</p>
+<h3>4. Publicités</h3>
+<p>Elles sont diffusées par Google AdMob. L'appli les demande toujours sans personnalisation : elles ne sont pas choisies d'après ce que tu fais dans d'autres applis ou sites. Google traite malgré tout ton adresse IP, des données techniques de ton appareil et, sur Android, son identifiant publicitaire, pour les afficher, ne pas trop les répéter, les mesurer et éviter la fraude, selon <a href="https://policies.google.com/technologies/ads">ses règles publicitaires</a>. Avec LexiGO Plus ou l'achat « Enlever les publicités », celles du menu et de fin de partie disparaissent ; les vidéos avec récompense n'apparaissent que si tu les demandes.</p>
+<p>Si tu es en Europe, la première fois, un formulaire de Google te demande ce que tu autorises à faire de tes données. Tu peux changer ta réponse quand tu veux dans les réglages de l'appli, à « Confidentialité des publicités ».</p>
+<h3>5. Achats</h3>
+<p>Le paiement est géré par Google Play ou Apple, selon ton appareil. Nous ne voyons ni ta carte ni tes données de paiement : la boutique indique seulement à l'appli ce que tu as acheté.</p>
+<h3>6. Le sens des mots</h3>
+<p>Quand tu touches un mot pour voir ce qu'il veut dire, l'appli le cherche dans des dictionnaires publics en ligne : le Wiktionnaire et Wikipédia (fondation Wikimedia), celui de la RAE via rae-api.com, et dictionaryapi.dev. On envoie le mot, la version de l'appli et celle de ton système ; rien sur ton compte. Comme tout site web, ces services voient ton adresse IP.</p>
+<h3>7. Avec qui elles sont partagées</h3>
+<ul>
+  <li><strong>Les autres joueurs</strong> : ce que décrit le point 3.</li>
+  <li><strong>Google</strong> : Firebase (comptes, parties, messages et notifications), AdMob (publicités) et Google Play (achats). <a href="https://firebase.google.com/support/privacy">Confidentialité dans Firebase</a> · <a href="https://policies.google.com/privacy">Règles de Google</a></li>
+  <li><strong>Apple</strong> : Se connecter avec Apple, Game Center, notifications et achats sur iPhone et iPad. <a href="https://www.apple.com/legal/privacy/">Règles d'Apple</a></li>
+  <li><strong>Les dictionnaires</strong> : ce que décrit le point 6.</li>
+  <li><strong>GitHub</strong>, qui héberge notre site (la page de la télé et celle des invitations) : il enregistre l'adresse IP des visiteurs, par sécurité. Le site n'utilise pas de cookies ; il retient seulement dans ce navigateur des choses comme la langue ou le code du salon. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Règles de GitHub</a></li>
+</ul>
+<p>Ces entreprises peuvent traiter des données hors de ton pays, y compris aux États-Unis, avec les garanties décrites dans leurs règles. Nous ne vendons ni ne cédons tes données à personne d'autre.</p>
+<h3>8. Combien de temps elles sont gardées</h3>
+<ul>
+  <li><strong>Profil, amis, blocages et points de ligue</strong> : tant que tu as le compte.</li>
+  <li><strong>Parties et duels, avec leurs messages</strong> : environ une semaine après la fin ou la dernière fois que quelqu'un les ouvre.</li>
+  <li><strong>Défis, salons et recherches d'adversaire</strong> : un mois au maximum.</li>
+  <li><strong>Ce qui se joue sur la télé</strong> : deux jours au maximum.</li>
+  <li><strong>Messages en dehors des parties</strong> : tant que vous avez tous les deux un compte.</li>
+  <li><strong>Signalements</strong> : le temps nécessaire pour les examiner. Les messages entre ces deux personnes sont conservés jusqu'à 30 jours après, même si l'une supprime son compte.</li>
+</ul>
+<h3>9. Comment supprimer ton compte et tes données</h3>
+<p>Dans l'appli, touche ton avatar sur l'écran d'accueil, puis <strong>« Supprimer mon profil »</strong>. Par sécurité, on peut te demander de te reconnecter. Ton compte, ton profil, ton @pseudo, tes amis, tes défis et tes points de ligue sont supprimés, et tu te retires des parties en cours.</p>
+<p>Deux choses prennent un peu plus de temps : les parties déjà jouées, environ une semaine après la dernière fois que quelqu'un les ouvre, et les messages écrits en dehors, jusqu'au lendemain. La progression gardée sur ton appareil disparaît quand tu désinstalles l'appli.</p>
+<p>Si tu ne peux pas te connecter, écris à <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a> depuis l'adresse de ton compte et nous le supprimerons dans un délai de 30 jours maximum.</p>
+<h3>10. Mineurs</h3>
+<p>LexiGO ne s'adresse pas aux enfants de moins de 13 ans et nous ne leur demandons pas sciemment de données. Si tu penses qu'un enfant dont tu as la charge a créé un compte, écris-nous et nous le supprimerons.</p>
+<h3>11. Tes droits</h3>
+<p>Tu peux nous demander de voir, corriger, supprimer ou récupérer tes données, et t'opposer à leur traitement : écris à <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. Si tu vis dans l'Union européenne, tu peux aussi saisir l'autorité de protection des données de ton pays.</p>
+<h3>12. Modifications</h3>
+<p>Si cette politique change, cette page sera mise à jour, avec la nouvelle date en haut. Si le changement est important, nous te préviendrons dans l'appli.</p>
+</section>
+<section id="de" lang="de" class="idioma">
+<h2>Datenschutzerklärung von LexiGO</h2>
+<p><strong>Letzte Aktualisierung:</strong> 29. Dezember 2026</p>
+<p>LexiGO ist ein Wortspiel von <strong>TMStudio.dev</strong>, dem Verantwortlichen für deine Daten. Hier steht, welche Daten die App verarbeitet, wofür, wer sie sieht und wie du sie löschst. Bei Fragen oder Anliegen schreib an <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>Kurz gesagt</h3>
+<ul>
+  <li>Du kannst <strong>ohne Konto</strong> spielen: gegen den Computer, den Levelpfad oder das Tagesrätsel. Dein Fortschritt bleibt auf deinem Gerät.</li>
+  <li>Um online mit anderen zu spielen, musst du dich anmelden. Dann wird gespeichert, was das Spiel braucht: wer du bist, mit wem du spielst und was ihr gespielt habt. Am Fernseher reicht ein Name.</li>
+  <li>Andere Spieler sehen deinen Namen, deinen @Benutzernamen, dein Foto und deine Ergebnisse. <strong>Deine E-Mail-Adresse wird niemandem gezeigt.</strong></li>
+  <li>Werbung wird <strong>immer ohne Personalisierung</strong> angefordert. Wir verkaufen deine Daten nicht und nutzen keine Analysewerkzeuge.</li>
+  <li>Die App fragt weder nach deinem Standort noch nach Kontakten oder Mikrofon.</li>
+  <li>Die Kamera öffnet sich nur, wenn du auf „Code scannen“ tippst, um am Fernseher zu spielen. Sie liest nur diesen QR-Code: Kein Bild wird gespeichert oder verschickt.</li>
+  <li>Du kannst dein Konto in der App löschen.</li>
+</ul>
+<h3>1. Wenn du ohne Konto spielst</h3>
+<p>Spiele gegen den Computer, dein Level, deine Münzen und die Einstellungen werden nur auf deinem Gerät gespeichert. Beim Deinstallieren der App gehen sie verloren, außer dein Handy nimmt sie in seine eigene Sicherung auf.</p>
+<p>Zum Spielen am Fernseher reicht ein Name. Dieser Name, deine Züge und deine Punkte sind dort zu sehen, und auch wer den Code des Raums hat, kann sie sehen. Gespeichert werden sie in Cloud Firestore von Google, zusammen mit einer Kennung, die nicht verrät, wer du bist. Der Raum wird nach spätestens zwei Tagen gelöscht; die Kennung bleibt ohne deinen Namen in Firebase.</p>
+<h3>2. Wenn du dich anmeldest</h3>
+<p>Du kannst dich mit Google, Apple, E-Mail und Passwort oder, auf iPhone und iPad, mit Game Center anmelden. Das Konto verwaltet Firebase Authentication von Google. Dort werden eine Kennung und, sofern die Anmeldeart sie liefert, dein Name, dein Foto und deine E-Mail-Adresse gespeichert. Bei Apple kannst du deine Adresse verbergen. Dein Passwort sehen wir nie.</p>
+<p>Mit dem Konto wird in Cloud Firestore (ebenfalls von Google) gespeichert:</p>
+<ul>
+  <li><strong>Dein Profil</strong>: Name, @Benutzername, Foto, Sprachen, in denen du spielst, Anmeldedienst, Beitrittsdatum, letzte Anmeldung, Division und Statistik. Name und @Benutzername kannst du jederzeit ändern.</li>
+  <li><strong>Was du spielst</strong>: Spiele, Duelle und Räume mit den Namen der Mitspieler, den Zügen und den Punkten.</li>
+  <li><strong>Die Nachrichten</strong>, die du in einem Spiel oder an andere Spieler schreibst.</li>
+  <li><strong>Deine Freunde, deine Herausforderungen und wen du blockiert hast.</strong></li>
+  <li><strong>Deine Ligapunkte</strong> des Monats und, für die Liga deines Landes, das Land aus den Regionseinstellungen deines Geräts. GPS wird nicht verwendet.</li>
+  <li><strong>Die Benachrichtigungskennung</strong> deines Geräts und die Sprache der App, damit wir dir Bescheid geben können, wenn du dran bist, herausgefordert wirst oder eine Nachricht bekommst. Benachrichtigungen lassen sich in den Geräteeinstellungen abschalten.</li>
+  <li><strong>Dass du in der App bist</strong>: Solange sie offen ist, werden die Uhrzeit und deine Spielsprachen vermerkt, damit dich jemand, der einen zufälligen Gegner sucht, fragen kann, ob du mitspielst. Die App zeigt das niemandem, und es wird gelöscht, wenn du sie verlässt (ohne Verbindung nach spätestens zwei Tagen). Abschalten kannst du es in den Einstellungen unter „Zufällige Herausforderungen“.</li>
+  <li><strong>Deine Meldungen</strong>: wen, warum und in welchem Spiel.</li>
+</ul>
+<p>Unser Server liest neue Spiele, Herausforderungen und Nachrichten, um diese Benachrichtigungen zu senden und Statistik und Liga zu führen.</p>
+<h3>3. Was andere sehen</h3>
+<p>Wer angemeldet ist, kann dein Profil und deine Ligapunkte sehen. In einem Spiel sehen die Mitspieler außerdem deine Züge und Nachrichten. Wenn du am Fernseher spielst, sind dort dein Name, deine Züge und deine Punkte zu sehen, und auch wer den Code des Raums hat, kann sie sehen. Deine E-Mail-Adresse, deine Freundesliste und wen du blockiert hast, wird niemandem gezeigt.</p>
+<h3>4. Werbung</h3>
+<p>Die Werbung kommt von Google AdMob. Die App fordert sie immer ohne Personalisierung an: Sie wird nicht danach ausgewählt, was du in anderen Apps oder auf Websites tust. Trotzdem verarbeitet Google deine IP-Adresse, technische Daten deines Geräts und unter Android dessen Werbe-ID, um sie anzuzeigen, nicht zu oft zu wiederholen, zu messen und Betrug zu verhindern, wie in <a href="https://policies.google.com/technologies/ads">seinen Werberichtlinien</a> beschrieben. Mit LexiGO Plus oder dem Kauf „Werbung entfernen“ verschwindet sie aus dem Menü und am Spielende; Videos mit Belohnung kommen nur, wenn du sie anforderst.</p>
+<p>Wenn du in Europa bist, fragt dich beim ersten Mal ein Formular von Google, was mit deinen Daten geschehen darf. Du kannst deine Antwort jederzeit in den Einstellungen der App unter „Datenschutz bei Werbung“ ändern.</p>
+<h3>5. Käufe</h3>
+<p>Die Bezahlung läuft je nach Gerät über Google Play oder Apple. Wir sehen weder deine Karte noch deine Zahlungsdaten: Der Store teilt der App nur mit, was du gekauft hast.</p>
+<h3>6. Die Bedeutung der Wörter</h3>
+<p>Wenn du ein Wort antippst, um seine Bedeutung zu sehen, sucht die App es in öffentlichen Online-Wörterbüchern: Wiktionary und Wikipedia (Wikimedia Foundation), das der RAE über rae-api.com und dictionaryapi.dev. Gesendet werden das Wort, die Version der App und die deines Systems, nichts über dein Konto. Wie jede Website sehen diese Dienste deine IP-Adresse.</p>
+<h3>7. Mit wem sie geteilt werden</h3>
+<ul>
+  <li><strong>Mit anderen Spielern</strong>: was in Abschnitt 3 steht.</li>
+  <li><strong>Mit Google</strong>: Firebase (Konten, Spiele, Nachrichten und Benachrichtigungen), AdMob (Werbung) und Google Play (Käufe). <a href="https://firebase.google.com/support/privacy">Datenschutz in Firebase</a> · <a href="https://policies.google.com/privacy">Richtlinie von Google</a></li>
+  <li><strong>Mit Apple</strong>: Mit Apple anmelden, Game Center, Benachrichtigungen und Käufe auf iPhone und iPad. <a href="https://www.apple.com/legal/privacy/">Richtlinie von Apple</a></li>
+  <li><strong>Mit den Wörterbüchern</strong>: was in Abschnitt 6 steht.</li>
+  <li><strong>Mit GitHub</strong>, wo unsere Website liegt (die Seite für den Fernseher und die für Einladungen): Dort wird aus Sicherheitsgründen die IP-Adresse der Besucher protokolliert. Die Website verwendet keine Cookies; sie merkt sich nur in diesem Browser Dinge wie die Sprache oder den Code des Raums. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Richtlinie von GitHub</a></li>
+</ul>
+<p>Diese Unternehmen können Daten außerhalb deines Landes verarbeiten, auch in den USA, mit den in ihren Richtlinien beschriebenen Garantien. Wir verkaufen deine Daten nicht und geben sie an niemanden sonst weiter.</p>
+<h3>8. Wie lange sie gespeichert werden</h3>
+<ul>
+  <li><strong>Profil, Freunde, Blockierungen und Ligapunkte</strong>: solange du das Konto hast.</li>
+  <li><strong>Spiele und Duelle mit ihren Nachrichten</strong>: etwa eine Woche nach dem Ende oder nachdem sie zuletzt jemand geöffnet hat.</li>
+  <li><strong>Herausforderungen, Räume und Gegnersuchen</strong>: höchstens einen Monat.</li>
+  <li><strong>Was am Fernseher gespielt wird</strong>: höchstens zwei Tage.</li>
+  <li><strong>Nachrichten außerhalb der Spiele</strong>: solange ihr beide ein Konto habt.</li>
+  <li><strong>Meldungen</strong>: so lange, wie ihre Prüfung dauert. Die Nachrichten zwischen den beiden Personen bleiben danach bis zu 30 Tage gespeichert, auch wenn eine ihr Konto löscht.</li>
+</ul>
+<h3>9. So löschst du dein Konto und deine Daten</h3>
+<p>Tippe in der App auf dem Startbildschirm auf deinen Avatar und dann auf <strong>„Mein Profil löschen“</strong>. Zur Sicherheit musst du dich eventuell noch einmal anmelden. Gelöscht werden dein Konto, dein Profil, dein @Benutzername, deine Freunde, deine Herausforderungen und deine Ligapunkte, und du ziehst dich aus laufenden Spielen zurück.</p>
+<p>Zwei Dinge dauern etwas länger: bereits gespielte Spiele etwa eine Woche, nachdem sie zuletzt jemand geöffnet hat, und Nachrichten, die du außerhalb der Spiele geschrieben hast, bis zum nächsten Tag. Der Fortschritt auf deinem Gerät verschwindet, wenn du die App deinstallierst.</p>
+<p>Wenn du dich nicht anmelden kannst, schreib von der E-Mail-Adresse deines Kontos an <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>, und wir löschen es innerhalb von höchstens 30 Tagen.</p>
+<h3>10. Kinder</h3>
+<p>LexiGO richtet sich nicht an Kinder unter 13 Jahren, und wir fragen sie nicht wissentlich nach Daten. Wenn du glaubst, dass ein Kind in deiner Obhut ein Konto erstellt hat, schreib uns, und wir löschen es.</p>
+<h3>11. Deine Rechte</h3>
+<p>Du kannst von uns verlangen, deine Daten einzusehen, zu berichtigen, zu löschen oder mitzunehmen, und ihrer Verarbeitung widersprechen: Schreib an <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. Wenn du in der Europäischen Union lebst, kannst du dich auch bei der Datenschutzbehörde deines Landes beschweren.</p>
+<h3>12. Änderungen</h3>
+<p>Wenn sich diese Erklärung ändert, wird diese Seite mit dem neuen Datum oben aktualisiert. Bei wichtigen Änderungen geben wir dir in der App Bescheid.</p>
+</section>
+<section id="it" lang="it" class="idioma">
+<h2>Informativa sulla privacy di LexiGO</h2>
+<p><strong>Ultimo aggiornamento:</strong> 29 dicembre 2026</p>
+<p>LexiGO è un gioco di parole di <strong>TMStudio.dev</strong>, titolare del trattamento dei tuoi dati. Qui spieghiamo quali dati tratta l'app, perché, chi li vede e come cancellarli. Per qualsiasi domanda o richiesta, scrivi a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>In breve</h3>
+<ul>
+  <li>Puoi giocare <strong>senza account</strong>: contro il computer, il percorso dei livelli o la sfida del giorno. I tuoi progressi restano sul tuo dispositivo.</li>
+  <li>Per giocare online con altre persone bisogna accedere. A quel punto si salva ciò che serve al gioco: chi sei, con chi giochi e che cosa avete giocato. Sulla TV basta un nome.</li>
+  <li>Gli altri giocatori vedono il tuo nome, il tuo @nome utente, la tua foto e i tuoi risultati. <strong>La tua email non viene mostrata a nessuno.</strong></li>
+  <li>Gli annunci sono richiesti <strong>sempre senza personalizzazione</strong>. Non vendiamo i tuoi dati e non usiamo strumenti di analisi.</li>
+  <li>L'app non chiede la tua posizione, i tuoi contatti né il microfono.</li>
+  <li>La fotocamera si apre solo se tocchi «Inquadra il codice» per giocare sulla TV. Serve a leggere quel codice QR: nessuna immagine viene salvata o inviata.</li>
+  <li>Puoi eliminare il tuo account dall'app.</li>
+</ul>
+<h3>1. Se giochi senza account</h3>
+<p>Le partite contro il computer, il livello raggiunto, le monete e le impostazioni si salvano solo sul tuo dispositivo. Disinstallando l'app si perdono, a meno che il telefono non li includa nel proprio backup.</p>
+<p>Per giocare sulla TV basta un nome. Quel nome, ciò che giochi e i tuoi punti si vedono lì, e può vederli anche chi ha il codice della stanza. Si salvano in Cloud Firestore, di Google, insieme a un identificatore che non dice chi sei. La stanza viene cancellata al massimo dopo due giorni; l'identificatore resta in Firebase, senza il tuo nome.</p>
+<h3>2. Se accedi</h3>
+<p>Puoi accedere con Google, con Apple, con email e password o, su iPhone e iPad, con Game Center. L'account è gestito da Firebase Authentication, di Google, che conserva un identificatore e, se quel metodo di accesso li fornisce, il tuo nome, la tua foto e la tua email. Con Apple puoi nascondere l'email. Noi non vediamo mai la tua password.</p>
+<p>Con l'account, in Cloud Firestore (sempre di Google) si salvano:</p>
+<ul>
+  <li><strong>Il tuo profilo</strong>: nome, @nome utente, foto, lingue in cui giochi, servizio con cui accedi, data di iscrizione, ultimo accesso, divisione e statistiche. Puoi cambiare nome e @nome utente quando vuoi.</li>
+  <li><strong>Ciò che giochi</strong>: partite, duelli e stanze, con il nome di chi gioca, le mosse e i punti.</li>
+  <li><strong>I messaggi</strong> che scrivi in una partita o a un altro giocatore.</li>
+  <li><strong>I tuoi amici, le tue sfide e chi hai bloccato.</strong></li>
+  <li><strong>I tuoi punti della lega</strong> del mese e, per la lega del tuo paese, quello impostato nella regione del dispositivo. Il GPS non viene usato.</li>
+  <li><strong>L'identificatore per le notifiche</strong> del tuo dispositivo e la lingua dell'app, per avvisarti quando tocca a te, ti sfidano o ti scrivono. Le notifiche si disattivano nelle impostazioni del dispositivo.</li>
+  <li><strong>Che sei nell'app</strong>: finché è aperta si annotano l'ora e le lingue in cui giochi, così chi cerca un avversario a caso può chiederti di giocare. L'app non lo mostra a nessuno e si cancella quando esci (se resti senza connessione, al massimo dopo due giorni). Si disattiva nelle impostazioni, in «Sfide a caso».</li>
+  <li><strong>Le segnalazioni</strong> che fai: chi, perché e in quale partita.</li>
+</ul>
+<p>Il nostro server legge le nuove partite, le sfide e i messaggi per inviare quelle notifiche e tenere le statistiche e la lega.</p>
+<h3>3. Che cosa vedono gli altri</h3>
+<p>Chiunque abbia effettuato l'accesso può vedere il tuo profilo e i tuoi punti della lega. In una partita, gli altri giocatori vedono anche le tue mosse e i tuoi messaggi. Se giochi sulla TV, il tuo nome, le tue mosse e i tuoi punti si vedono lì, e può vederli chi ha il codice della stanza. La tua email, la tua lista di amici e chi hai bloccato non vengono mostrati a nessuno.</p>
+<h3>4. Annunci</h3>
+<p>Sono forniti da Google AdMob. L'app li richiede sempre senza personalizzazione: non vengono scelti in base a ciò che fai in altre app o siti. Google tratta comunque il tuo indirizzo IP, dati tecnici del dispositivo e, su Android, il suo identificatore pubblicitario, per mostrarli, non ripeterli troppo, misurarli ed evitare frodi, secondo <a href="https://policies.google.com/technologies/ads">le sue norme sulla pubblicità</a>. Con LexiGO Plus o con l'acquisto «Togli la pubblicità» spariscono quelli del menu e di fine partita; i video con premio compaiono solo se li chiedi tu.</p>
+<p>Se sei in Europa, la prima volta un modulo di Google ti chiede che cosa permetti di fare con i tuoi dati. Puoi cambiare la risposta quando vuoi nelle impostazioni dell'app, in «Privacy della pubblicità».</p>
+<h3>5. Acquisti</h3>
+<p>Il pagamento è gestito da Google Play o da Apple, a seconda del dispositivo. Noi non vediamo la tua carta né i tuoi dati di pagamento: lo store dice all'app solo che cosa hai acquistato.</p>
+<h3>6. Il significato delle parole</h3>
+<p>Quando tocchi una parola per vedere che cosa significa, l'app la cerca in dizionari pubblici online: Wikizionario e Wikipedia (Wikimedia Foundation), quello della RAE tramite rae-api.com, e dictionaryapi.dev. Si inviano la parola, la versione dell'app e quella del tuo sistema; niente del tuo account. Come qualsiasi sito web, questi servizi vedono il tuo indirizzo IP.</p>
+<h3>7. Con chi si condividono</h3>
+<ul>
+  <li><strong>Con gli altri giocatori</strong>: quanto descritto al punto 3.</li>
+  <li><strong>Con Google</strong>: Firebase (account, partite, messaggi e notifiche), AdMob (annunci) e Google Play (acquisti). <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a> · <a href="https://policies.google.com/privacy">Norme di Google</a></li>
+  <li><strong>Con Apple</strong>: Accedi con Apple, Game Center, notifiche e acquisti su iPhone e iPad. <a href="https://www.apple.com/legal/privacy/">Norme di Apple</a></li>
+  <li><strong>Con i dizionari</strong>: quanto descritto al punto 6.</li>
+  <li><strong>Con GitHub</strong>, che ospita il nostro sito (la pagina della TV e quella degli inviti): registra l'indirizzo IP di chi lo visita, per sicurezza. Il sito non usa cookie; ricorda solo in quel browser cose come la lingua o il codice della stanza. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Norme di GitHub</a></li>
+</ul>
+<p>Queste aziende possono trattare dati fuori dal tuo paese, anche negli Stati Uniti, con le garanzie descritte nelle loro norme. Non vendiamo né cediamo i tuoi dati a nessun altro.</p>
+<h3>8. Per quanto tempo si conservano</h3>
+<ul>
+  <li><strong>Profilo, amici, blocchi e punti della lega</strong>: finché hai l'account.</li>
+  <li><strong>Partite e duelli, con i loro messaggi</strong>: circa una settimana dopo la fine o dopo l'ultima volta che qualcuno li apre.</li>
+  <li><strong>Sfide, stanze e ricerche di avversari</strong>: un mese al massimo.</li>
+  <li><strong>Ciò che si gioca sulla TV</strong>: due giorni al massimo.</li>
+  <li><strong>Messaggi fuori dalle partite</strong>: finché avete entrambi un account.</li>
+  <li><strong>Segnalazioni</strong>: il tempo necessario per esaminarle. I messaggi tra quelle due persone si conservano fino a 30 giorni dopo, anche se una elimina il suo account.</li>
+</ul>
+<h3>9. Come eliminare il tuo account e i tuoi dati</h3>
+<p>Nell'app, tocca il tuo avatar nella schermata iniziale e poi <strong>«Elimina il mio profilo»</strong>. Per sicurezza, può chiederti di accedere di nuovo. Si cancellano il tuo account, il tuo profilo, il tuo @nome utente, i tuoi amici, le tue sfide e i tuoi punti della lega, e ti ritiri dalle partite in corso.</p>
+<p>Due cose richiedono un po' più di tempo: le partite già giocate, circa una settimana dopo l'ultima volta che qualcuno le apre, e i messaggi scritti fuori dalle partite, fino al giorno dopo. I progressi salvati sul dispositivo spariscono disinstallando l'app.</p>
+<p>Se non riesci ad accedere, scrivi a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a> dall'email del tuo account e lo eliminiamo noi entro 30 giorni al massimo.</p>
+<h3>10. Minori</h3>
+<p>LexiGO non è rivolta ai minori di 13 anni e non chiediamo loro dati consapevolmente. Se pensi che un minore a tuo carico abbia creato un account, scrivici e lo elimineremo.</p>
+<h3>11. I tuoi diritti</h3>
+<p>Puoi chiederci di vedere, correggere, cancellare o portare con te i tuoi dati, e opporti al loro trattamento: scrivi a <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. Se vivi nell'Unione europea, puoi anche presentare un reclamo all'autorità per la protezione dei dati del tuo paese.</p>
+<h3>12. Modifiche</h3>
+<p>Se questa informativa cambia, questa pagina verrà aggiornata, con la nuova data in alto. Se la modifica è importante, ti avviseremo nell'app.</p>
+</section>
+<section id="pt" lang="pt" class="idioma">
+<h2>Política de privacidade do LexiGO</h2>
+<p><strong>Última atualização:</strong> 29 de dezembro de 2026</p>
+<p>O LexiGO é um jogo de palavras da <strong>TMStudio.dev</strong>, responsável pelo tratamento dos teus dados. Aqui explicamos que dados a app trata, para quê, quem os vê e como apagá-los. Para qualquer dúvida ou pedido, escreve para <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>.</p>
+<h3>Em resumo</h3>
+<ul>
+  <li>Podes jogar <strong>sem conta</strong>: contra a máquina, o caminho de níveis ou o desafio do dia. O teu progresso fica no teu dispositivo.</li>
+  <li>Para jogar online com outras pessoas é preciso iniciar sessão. Nesse caso guarda-se o necessário para o jogo: quem és, com quem jogas e o que jogaram. Na TV basta um nome.</li>
+  <li>Os outros jogadores veem o teu nome, o teu @utilizador, a tua foto e os teus resultados. <strong>O teu e-mail não é mostrado a ninguém.</strong></li>
+  <li>Os anúncios são pedidos <strong>sempre sem personalização</strong>. Não vendemos os teus dados nem usamos ferramentas de análise.</li>
+  <li>A app não pede a tua localização, os teus contactos nem o microfone.</li>
+  <li>A câmara só se abre se tocares em «Ler o código» para jogar na TV. Serve para ler esse código QR: nenhuma imagem é guardada nem enviada.</li>
+  <li>Podes eliminar a tua conta na própria app.</li>
+</ul>
+<h3>1. Se jogas sem conta</h3>
+<p>As partidas contra a máquina, o nível em que estás, as moedas e as definições ficam guardados só no teu dispositivo. Ao desinstalar a app perdem-se, a não ser que o telemóvel os inclua na sua própria cópia de segurança.</p>
+<p>Para jogar na TV basta um nome. Esse nome, o que jogas e os teus pontos aparecem nela, e também os pode ver quem tiver o código da sala. Ficam guardados no Cloud Firestore, da Google, junto a um identificador que não diz quem és. A sala é apagada ao fim de dois dias, no máximo; o identificador fica no Firebase, sem o teu nome.</p>
+<h3>2. Se inicias sessão</h3>
+<p>Podes entrar com o Google, com a Apple, com e-mail e palavra-passe ou, no iPhone e no iPad, com o Game Center. A conta é gerida pelo Firebase Authentication, da Google, que guarda um identificador e, se essa forma de entrar os der, o teu nome, a tua foto e o teu e-mail. Com a Apple podes ocultar o e-mail. Nós nunca vemos a tua palavra-passe.</p>
+<p>Com a conta, no Cloud Firestore (também da Google) guardam-se:</p>
+<ul>
+  <li><strong>O teu perfil</strong>: nome, @utilizador, foto, idiomas em que jogas, com que serviço entras, data de registo, última vez que entraste, divisão e estatísticas. Podes mudar o nome e o @utilizador quando quiseres.</li>
+  <li><strong>O que jogas</strong>: partidas, duelos e salas, com o nome de quem joga, as jogadas e os pontos.</li>
+  <li><strong>As mensagens</strong> que escreves numa partida ou a outro jogador.</li>
+  <li><strong>Os teus amigos, os teus desafios e quem bloqueaste.</strong></li>
+  <li><strong>Os teus pontos da liga</strong> do mês e, para a liga do teu país, o que está nas definições de região do teu dispositivo. O GPS não é usado.</li>
+  <li><strong>O identificador de notificações</strong> do teu dispositivo e o idioma da app, para te avisar quando é a tua vez, quando te desafiam ou quando te escrevem. As notificações desativam-se nas definições do dispositivo.</li>
+  <li><strong>Que estás na app</strong>: enquanto está aberta, ficam apontados a hora e os idiomas em que jogas, para que quem procura um adversário ao acaso te possa perguntar se jogas. A app não o mostra a ninguém e apaga-se quando sais (se ficares sem ligação, em dois dias, no máximo). Desativa-se nas definições, em «Desafios ao acaso».</li>
+  <li><strong>As denúncias</strong> que fazes: quem, porquê e em que partida.</li>
+</ul>
+<p>O nosso servidor lê as partidas, os desafios e as mensagens novas para enviar essas notificações e manter as estatísticas e a liga.</p>
+<h3>3. O que os outros veem</h3>
+<p>Qualquer pessoa que tenha iniciado sessão pode ver o teu perfil e os teus pontos da liga. Numa partida, os outros jogadores veem também as tuas jogadas e as tuas mensagens. Se jogas na TV, o teu nome, as tuas jogadas e os teus pontos aparecem nela, e pode vê-los quem tiver o código da sala. O teu e-mail, a tua lista de amigos e quem bloqueaste não são mostrados a ninguém.</p>
+<h3>4. Anúncios</h3>
+<p>São fornecidos pelo Google AdMob. A app pede-os sempre sem personalização: não são escolhidos pelo que fazes noutras apps ou sites. Mesmo assim, a Google trata o teu endereço IP, dados técnicos do teu dispositivo e, no Android, o seu identificador de publicidade, para os mostrar, não os repetir demasiado, medi-los e evitar fraudes, segundo <a href="https://policies.google.com/technologies/ads">a sua política de publicidade</a>. Com o LexiGO Plus ou com a compra «Tirar os anúncios» desaparecem os do menu e os do fim da partida; os vídeos com prémio só aparecem se os pedires.</p>
+<p>Se estás na Europa, da primeira vez um formulário da Google pergunta-te o que permites fazer com os teus dados. Podes mudar a resposta quando quiseres nas definições da app, em «Privacidade dos anúncios».</p>
+<h3>5. Compras</h3>
+<p>São cobradas pelo Google Play ou pela Apple, conforme o teu dispositivo. Nós não vemos o teu cartão nem os teus dados de pagamento: a loja só diz à app o que compraste.</p>
+<h3>6. O significado das palavras</h3>
+<p>Quando tocas numa palavra para ver o que significa, a app procura-a em dicionários públicos da internet: Wikcionário e Wikipédia (Fundação Wikimedia), o da RAE através de rae-api.com, e dictionaryapi.dev. Enviam-se a palavra, a versão da app e a do teu sistema; nada da tua conta. Como qualquer página web, esses serviços veem o teu endereço IP.</p>
+<h3>7. Com quem são partilhados</h3>
+<ul>
+  <li><strong>Com os outros jogadores</strong>: o que diz o ponto 3.</li>
+  <li><strong>Com a Google</strong>: Firebase (contas, partidas, mensagens e notificações), AdMob (anúncios) e Google Play (compras). <a href="https://firebase.google.com/support/privacy">Privacidade no Firebase</a> · <a href="https://policies.google.com/privacy">Política da Google</a></li>
+  <li><strong>Com a Apple</strong>: Iniciar sessão com a Apple, Game Center, notificações e compras no iPhone e no iPad. <a href="https://www.apple.com/legal/privacy/">Política da Apple</a></li>
+  <li><strong>Com os dicionários</strong>: o que diz o ponto 6.</li>
+  <li><strong>Com o GitHub</strong>, que aloja o nosso site (a página da TV e a dos convites): regista o endereço IP de quem o visita, por segurança. O site não usa cookies; só recorda nesse navegador coisas como o idioma ou o código da sala. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Política do GitHub</a></li>
+</ul>
+<p>Estas empresas podem tratar dados fora do teu país, incluindo nos Estados Unidos, com as garantias que explicam nas suas políticas. Não vendemos nem cedemos os teus dados a mais ninguém.</p>
+<h3>8. Quanto tempo ficam guardados</h3>
+<ul>
+  <li><strong>Perfil, amigos, bloqueios e pontos da liga</strong>: enquanto tiveres a conta.</li>
+  <li><strong>Partidas e duelos, com as suas mensagens</strong>: cerca de uma semana depois de terminarem ou da última vez que alguém os abriu.</li>
+  <li><strong>Desafios, salas e procuras de adversário</strong>: um mês, no máximo.</li>
+  <li><strong>O que se joga na TV</strong>: dois dias, no máximo.</li>
+  <li><strong>Mensagens fora das partidas</strong>: enquanto os dois tiverem conta.</li>
+  <li><strong>Denúncias</strong>: o tempo que for preciso para as analisar. As mensagens entre essas duas pessoas guardam-se até 30 dias depois, mesmo que uma apague a conta.</li>
+</ul>
+<h3>9. Como eliminar a tua conta e os teus dados</h3>
+<p>Na app, toca no teu avatar no ecrã inicial e depois em <strong>«Eliminar o meu perfil»</strong>. Por segurança, pode pedir-te que voltes a entrar. São eliminados a tua conta, o teu perfil, o teu @utilizador, os teus amigos, os teus desafios e os teus pontos da liga, e retiras-te das partidas a meio.</p>
+<p>Duas coisas demoram um pouco mais: as partidas que já jogaste, cerca de uma semana depois da última vez que alguém as abriu, e as mensagens que escreveste fora delas, até ao dia seguinte. O progresso guardado no teu dispositivo desaparece ao desinstalar a app.</p>
+<p>Se não consegues entrar, escreve para <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a> a partir do e-mail da tua conta e nós eliminamo-la no prazo máximo de 30 dias.</p>
+<h3>10. Menores</h3>
+<p>O LexiGO não se dirige a menores de 13 anos e não lhes pedimos dados conscientemente. Se achas que um menor a teu cargo criou uma conta, escreve-nos e eliminamo-la.</p>
+<h3>11. Os teus direitos</h3>
+<p>Podes pedir-nos para ver, corrigir, apagar ou levar os teus dados, e opor-te ao seu tratamento: escreve para <a href="mailto:tmstudio.dev@gmail.com">tmstudio.dev@gmail.com</a>. Se vives na União Europeia, também podes apresentar queixa à autoridade de proteção de dados do teu país.</p>
+<h3>12. Alterações</h3>
+<p>Se esta política mudar, esta página será atualizada, com a nova data em cima. Se a mudança for importante, avisamos-te na app.</p>
+</section>
+</main>
+<footer>© 2026 TMStudio.dev</footer>
+<script>
+(function () {
+  var hay = ['es', 'en', 'fr', 'de', 'it', 'pt'], texto = {};
+  // Sin su `id`, el navegador no salta a media página con «#de»: empieza por arriba, donde están los idiomas.
+  hay.forEach(function (c) { texto[c] = document.getElementById(c); texto[c].removeAttribute('id'); });
+  function elige(x) { x = (x || '').slice(0, 2).toLowerCase(); return hay.indexOf(x) >= 0 ? x : null; }
+  function pon(l) {
+    hay.forEach(function (c) {
+      var boton = document.querySelector('.idiomas a[data-l="' + c + '"]');
+      texto[c].classList.toggle('on', c === l);
+      boton.classList.toggle('on', c === l);
+      if (c === l) boton.setAttribute('aria-current', 'true'); else boton.removeAttribute('aria-current');
+    });
+    document.documentElement.lang = l;
+    document.title = texto[l].querySelector('h2').textContent;
+  }
+  // El de la dirección (`#de`, o `?lang=de`, que es como la abre la app); si no lo dice, el del navegador.
+  function pedido() { return elige(location.hash.slice(1)) || elige(new URLSearchParams(location.search).get('lang')); }
+  var l = pedido(), ns = navigator.languages || [navigator.language];
+  for (var i = 0; i < ns.length && !l; i++) l = elige(ns[i]);
+  pon(l || 'en');
+  if (location.hash) window.scrollTo(0, 0);
+  window.addEventListener('hashchange', function () { var n = pedido(); if (n) { pon(n); window.scrollTo(0, 0); } });
+})();
+</script>
+</body>
+</html>
